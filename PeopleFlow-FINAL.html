@@ -1,0 +1,2101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>PeopleFlow — Complete Project (Final)</title>
+<style>
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --surface2:#f6f8fb; --ink:#16233a; --muted:#5b6b82;
+  --line:#dbe2ec; --brand:#1d4ed8; --brand-ink:#ffffff; --teal:#0f766e; --amber:#b45309;
+  --red:#b91c1c; --green:#15803d; --sidebar:#0e1e3a; --sidebar-ink:#c7d4ea; --chip:#e8eefb;
+  --shadow:0 1px 3px rgba(16,35,64,.08),0 4px 14px rgba(16,35,64,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1220; --surface:#131e33; --surface2:#0f1930; --ink:#e6edf7; --muted:#9db0c9;
+    --line:#263652; --brand:#3b82f6; --teal:#2dd4bf; --amber:#fbbf24; --red:#f87171; --green:#4ade80;
+    --sidebar:#081426; --chip:#1c2c4d; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:36px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+.layout{display:flex;min-height:100vh}
+/* ---------- Sidebar ---------- */
+.sidebar{width:232px;flex:0 0 232px;background:var(--sidebar);color:var(--sidebar-ink);
+  padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 8px 16px;color:#fff}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--teal);display:grid;place-items:center;
+  font-weight:800;font-size:17px;color:#fff;flex:0 0 34px}
+.logo b{font-size:17px;display:block;line-height:1.1}
+.logo span{font-size:11px;color:#8fa8c8}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;
+  color:var(--sidebar-ink);padding:9px 10px;border-radius:9px;font-size:14px}
+.nav-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-btn.active{background:var(--brand);color:#fff}
+.nav-btn .ico{width:18px;text-align:center;flex:0 0 18px}
+.nav-badge{margin-left:auto;background:#dc2626;color:#fff;font-size:11px;font-weight:700;
+  border-radius:99px;padding:1px 7px}
+.side-foot{margin-top:auto;padding:12px 8px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#8fa8c8}
+.nav-group{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7d97bd;padding:14px 10px 4px}
+@media(max-width:820px){.nav-group{width:100%;padding:10px 4px 2px}}
+/* ---------- Main ---------- */
+.main{flex:1;min-width:0;padding:20px 26px 60px;max-width:1180px;margin:0 auto;width:100%}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.rolebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;display:grid;
+  place-items:center;font-weight:700;font-size:14px;flex:0 0 38px}
+select,input[type=text],input[type=number],input[type=date],textarea{
+  background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:38px}
+textarea{width:100%;resize:vertical}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-weight:600}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.danger{background:var(--red);color:#fff}
+.btn.small-btn{padding:5px 12px;min-height:34px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.grid{display:grid;gap:16px}
+.grid.c2{grid-template-columns:repeat(2,1fr)} .grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.grid.c3,.grid.c4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr}}
+.view{display:none}.view.active{display:block}
+/* hero ask box */
+.ask{border:2px solid var(--brand);border-radius:14px;padding:18px;background:var(--surface);box-shadow:var(--shadow)}
+.ask textarea{border:0;font-size:17px;padding:4px 2px;background:transparent}
+.ask textarea:focus{outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;min-height:34px}
+.chip:hover{border-color:var(--brand)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.quick{grid-template-columns:repeat(2,1fr)}}
+.quick button{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:12px;text-align:left;font-weight:600;font-size:14px}
+.quick button span{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.quick button:hover{border-color:var(--brand)}
+/* badges */
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;vertical-align:middle}
+.b-dept{background:var(--chip);color:var(--brand)}
+.b-high{background:#fee2e2;color:#991b1b}.b-normal{background:#fef3c7;color:#92400e}.b-low{background:#dcfce7;color:#166534}
+@media(prefers-color-scheme:dark){.b-high{background:#450a0a;color:#fca5a5}.b-normal{background:#451a03;color:#fcd34d}.b-low{background:#052e16;color:#86efac}}
+.b-status{background:var(--surface2);border:1px solid var(--line);color:var(--ink)}
+.b-overdue{background:var(--red);color:#fff}
+.b-review{background:#7c3aed;color:#fff}
+.b-ok{background:var(--green);color:#fff}
+.b-mock{background:#fef3c7;color:#92400e}
+@media(prefers-color-scheme:dark){.b-mock{background:#451a03;color:#fcd34d}}
+/* ticket cards */
+.ticket{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--surface)}
+.ticket-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.ticket-id{font-weight:800;color:var(--brand)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:13px;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.between{justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filters label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.stat{text-align:left}
+.stat .num{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stat .lbl{color:var(--muted);font-size:13px}
+.bar-row{display:grid;grid-template-columns:110px 1fr 34px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.bar{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.progress{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--teal)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:0 0 20px}
+.task label{flex:1;cursor:pointer}
+.task .done{text-decoration:line-through;color:var(--muted)}
+.rule{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.rule:last-child{border-bottom:0}
+.rule input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:0 0 20px}
+.rule label{flex:1;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow-x:auto}
+.notice{border-radius:11px;padding:13px 15px;margin-bottom:14px;font-size:14px}
+.notice.warn{background:#fffbeb;border:1px solid #f59e0b;color:#78350f}
+.notice.info{background:var(--chip);border:1px solid var(--brand)}
+.notice.good{background:#f0fdf4;border:1px solid var(--green);color:#14532d}
+@media(prefers-color-scheme:dark){.notice.warn{background:#2a1c02;color:#fde68a}.notice.good{background:#052e16;color:#bbf7d0}}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;font-size:14px;margin:10px 0}
+@media(max-width:560px){.kv{grid-template-columns:1fr}}
+.kv b{color:var(--muted);font-weight:600;display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin-top:10px}
+.step{background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:4px 11px}
+.step.done{border-color:var(--teal);color:var(--teal);font-weight:600}
+.arrow{color:var(--muted)}
+.stars button{background:none;border:0;font-size:24px;padding:2px 3px;color:var(--line);min-height:36px;min-width:36px}
+.stars button.on{color:#f59e0b}
+.audit-item,.notif-item{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.audit-item:last-child,.notif-item:last-child{border-bottom:0}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--sidebar);color:#fff;padding:12px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;
+  transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#notifPanel{display:none}
+#notifPanel.open{display:block}
+.locked{border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted)}
+.demo-steps{counter-reset:demo}
+.demo-steps li{margin:7px 0}
+code{background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+pre{background:var(--sidebar);color:#dbeafe;border-radius:11px;padding:14px;overflow-x:auto;font-size:13px;margin:10px 0}
+@media(max-width:640px){
+  table{table-layout:fixed;font-size:12px}
+  th,td{padding:6px 5px;word-break:break-word}
+  .bar-row{grid-template-columns:70px 1fr 28px}
+}
+@media(max-width:820px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:static;padding:14px 12px 10px}
+  .logo{padding-bottom:10px}
+  nav{display:flex;flex-wrap:wrap;gap:6px}
+  .nav-btn{width:auto;padding:8px 11px}
+  .nav-btn .ico{display:none}
+  .nav-badge{margin-left:4px}
+  .side-foot{display:none}
+  .main{padding:16px 14px 60px}
+  h1{font-size:22px}
+}
+
+/* ===== Final build additions: login, dark mode, module map ===== */
+body.dark{--bg:#0b1220;--surface:#131e33;--surface2:#0f1930;--ink:#e6edf7;--muted:#9db0c9;--line:#263652;--brand:#3b82f6;--teal:#2dd4bf;--chip:#1c2c4d;--shadow:none}
+#loginOverlay{position:fixed;inset:0;z-index:999;overflow:auto;background:linear-gradient(135deg,#0e1e3a,#0f766e);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:var(--surface);color:var(--ink);border-radius:18px;max-width:760px;width:100%;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.login-accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.login-accounts button{text-align:left;background:var(--surface2);border:2px solid var(--line);border-radius:12px;padding:12px}
+.login-accounts button.sel{border-color:var(--brand);background:var(--chip)}
+.login-accounts b{display:block}.login-accounts span{font-size:12px;color:var(--muted)}
+table.map{width:100%;border-collapse:collapse;font-size:14px}
+table.map th,table.map td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<div id="loginOverlay" role="dialog" aria-label="PeopleFlow sign in">
+  <div class="login-card">
+    <div class="logo" style="color:var(--ink);padding:0"><div class="logo-mark">P</div>
+      <div><b style="font-size:22px">PeopleFlow</b><span>Unified Employee Operations &amp; Workflow Automation</span></div></div>
+    <p class="muted" style="margin-top:12px">One request → correct department → automated workflow → complete resolution.
+    Choose a demo account to sign in. All data is synthetic.</p>
+    <div class="login-accounts" id="loginAccounts">
+      <button data-login-role="employee" class="sel"><b>👤 Employee</b><span>Giridhar Naik · Engineering</span></button>
+      <button data-login-role="hradmin"><b>🗂 HR Administrator</b><span>Kavita Rao · HR</span></button>
+      <button data-login-role="hr"><b>👩‍💼 HR Manager</b><span>Priya Sharma · HR</span></button>
+      <button data-login-role="manager"><b>🧑‍💼 Department Manager</b><span>Rahul Mehta · Engineering</span></button>
+      <button data-login-role="it"><b>🛠 IT Support</b><span>Amit Verma · IT</span></button>
+      <button data-login-role="adminstaff"><b>🏢 Admin Staff</b><span>Rohan Das · Admin</span></button>
+      <button data-login-role="finance"><b>💰 Finance / Payroll</b><span>Neha Gupta · Finance</span></button>
+      <button data-login-role="admin"><b>👑 Super Administrator</b><span>System Admin · IT</span></button>
+    </div>
+    <div class="row" style="flex-wrap:wrap">
+      <input type="text" id="loginEmail" value="giridhar@peopleflow.demo" aria-label="Email" style="flex:1;min-width:200px">
+      <input type="text" id="loginPass" value="demo123" aria-label="Password" style="width:150px">
+      <button class="btn" id="loginBtn" style="padding:11px 26px">Sign in →</button>
+    </div>
+    <p class="tiny muted" style="margin-top:12px">Demo authentication for the prototype. Production uses hashed passwords, JWT/session auth,
+    server-side role permissions and audit logging on every endpoint — see Profile &amp; Settings and the project README.</p>
+  </div>
+</div>
+<div class="layout">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">P</div>
+      <div><b>PeopleFlow</b><span>Employee Operations Platform</span></div>
+    </div>
+    <nav id="nav">
+      <div class="nav-group">Employee Operations</div>
+      <button class="nav-btn active" data-view="home"><span class="ico">⌂</span>Home</button>
+      <button class="nav-btn" data-view="tickets"><span class="ico">🎫</span>Tickets<span class="nav-badge" id="badgeTickets" hidden></span></button>
+      <button class="nav-btn" data-view="policies"><span class="ico">📘</span>Policies</button>
+      <button class="nav-btn" data-view="approvals"><span class="ico">✓</span>Approvals<span class="nav-badge" id="badgeApprovals" hidden></span></button>
+      <button class="nav-btn" data-view="announcements"><span class="ico">📣</span>Announcements</button>
+      <button class="nav-btn" data-view="leavepayroll"><span class="ico">🌴</span>Leave &amp; Payroll</button>
+      <div class="nav-group">Employee Lifecycle</div>
+      <button class="nav-btn" data-view="employees"><span class="ico">👥</span>Employees &amp; Depts</button>
+      <button class="nav-btn" data-view="recruitment"><span class="ico">🧑‍💼</span>Recruitment</button>
+      <button class="nav-btn" data-view="onboarding"><span class="ico">🧭</span>Onboarding</button>
+      <button class="nav-btn" data-view="attendance"><span class="ico">🕘</span>Attendance</button>
+      <button class="nav-btn" data-view="learning"><span class="ico">🎓</span>Learning</button>
+      <button class="nav-btn" data-view="performance"><span class="ico">🎯</span>Performance</button>
+      <button class="nav-btn" data-view="offboarding"><span class="ico">🚪</span>Offboarding</button>
+      <div class="nav-group">Department Operations</div>
+      <button class="nav-btn" data-view="assets"><span class="ico">💻</span>IT Assets</button>
+      <button class="nav-btn" data-view="grievances"><span class="ico">🔒</span>Grievances</button>
+      <button class="nav-btn" data-view="dsar"><span class="ico">🛡</span>DSAR</button>
+      <div class="nav-group">Platform</div>
+      <button class="nav-btn" data-view="analytics"><span class="ico">📊</span>Analytics</button>
+      <button class="nav-btn" data-view="rules"><span class="ico">⚙</span>Rules Engine</button>
+      <button class="nav-btn" data-view="integrations"><span class="ico">🔌</span>Integrations &amp; Architecture</button>
+      <button class="nav-btn" data-view="settings"><span class="ico">👤</span>Profile &amp; Settings</button>
+      <button class="nav-btn" data-view="projectmap"><span class="ico">🗺</span>Complete Project Map</button>
+    </nav>
+    <div class="side-foot">Complete project demo on synthetic data.<br>One request → correct department → automated workflow → complete resolution.</div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <div class="topbar">
+      <div class="rolebox">
+        <div class="avatar" id="avatar">GN</div>
+        <div>
+          <div style="font-weight:700" id="userName">Giridhar Naik</div>
+          <div class="tiny muted" id="userMeta">Employee · Engineering · EMP-1042</div>
+        </div>
+      </div>
+      <div class="rolebox">
+        <label class="small muted" for="roleSelect">View as role</label>
+        <select id="roleSelect" aria-label="Switch role">
+          <option value="employee">Employee — Giridhar</option>
+          <option value="hr">HR Manager</option>
+          <option value="manager">Department Manager</option>
+          <option value="it">IT Support</option>
+          <option value="hradmin">HR Administrator</option>
+          <option value="adminstaff">Admin Staff</option>
+          <option value="finance">Finance / Payroll</option>
+          <option value="admin">Super Admin</option>
+        </select>
+        <button class="btn secondary" id="bellBtn" aria-label="Notifications">🔔 <span id="bellCount"></span></button>
+      </div>
+    </div>
+
+    <div class="card" id="notifPanel">
+      <div class="row between"><h2 style="margin:0">Notifications</h2>
+        <button class="btn secondary small-btn" id="markReadBtn">Mark all read</button></div>
+      <div id="notifList" style="margin-top:8px"></div>
+    </div>
+
+    <!-- ================= HOME ================= -->
+    <section class="view active" id="view-home">
+      <h1>How can I help you today?</h1>
+      <p class="muted">Describe your problem in normal language. PeopleFlow identifies the right department, applies company rules, creates a tracked ticket and keeps you updated until it is resolved.</p>
+
+      <div class="ask">
+        <label class="small muted" for="askInput" style="font-weight:600">SMART REQUEST</label>
+        <textarea id="askInput" rows="2" placeholder="e.g. I need a new laptop because I am joining a new project…"></textarea>
+        <div class="row between" style="margin-top:8px">
+          <span class="tiny muted">AI recommends the routing — backend business rules decide. AI never approves sensitive actions.</span>
+          <button class="btn" id="submitRequestBtn">Submit request →</button>
+        </div>
+        <div class="chips" id="exampleChips"></div>
+      </div>
+
+      <div id="dupWarning" style="margin-top:14px"></div>
+      <div id="classifyResult" style="margin-top:14px"></div>
+
+      <div class="card" style="margin-top:16px">
+        <h2>Quick actions</h2>
+        <div class="quick">
+          <button data-quick="leave">🌴 Apply for Leave<span>Balance-checked, manager approval</span></button>
+          <button data-quick="payslip">🧾 Request Payslip<span>Routed to Finance / Payroll</span></button>
+          <button data-quick="it">🛠 Report IT Problem<span>Hardware, access, software</span></button>
+          <button data-quick="document">📄 Request Document<span>Experience / relieving letter</span></button>
+          <button data-quick="policies">📘 Ask About Policies<span>Answers with source document</span></button>
+          <button data-quick="software">🔑 Software Access<span>Approval-gated provisioning</span></button>
+        </div>
+      </div>
+
+      <div class="grid c2">
+        <div class="card">
+          <h2>🌴 Leave</h2>
+          <div class="kv">
+            <div><b>Annual leave balance</b><span id="leaveBalance">13</span> of 18 days remaining</div>
+            <div><b>Sick leave balance</b>9 of 12 days remaining</div>
+          </div>
+          <div class="row">
+            <label class="small">Days <input type="number" id="leaveDays" value="2" min="1" max="30" style="width:74px"></label>
+            <label class="small">From <input type="date" id="leaveFrom"></label>
+            <button class="btn teal small-btn" id="applyLeaveBtn">Apply for leave</button>
+          </div>
+          <p class="tiny muted" style="margin-top:8px">Rule check: days must not exceed your balance; manager approval is required (see Rules Engine).</p>
+          <div id="leaveMsg"></div>
+        </div>
+
+        <div class="card">
+          <h2>🧾 Payroll &amp; Documents</h2>
+          <div id="payrollBox"></div>
+        </div>
+      </div>
+
+      <div class="grid c2">
+        <div class="card">
+          <h2>My recent requests</h2>
+          <div id="myTickets"></div>
+          <button class="btn secondary small-btn" data-goto="tickets">View all tickets</button>
+        </div>
+        <div class="card">
+          <h2>🎬 3-minute demo flow</h2>
+          <ol class="demo-steps" style="margin:0;padding-left:20px">
+            <li>As <b>Employee</b>, submit <i>“I need a new laptop for my new project”</i> → auto-routed to IT, ticket + manager approval created.</li>
+            <li>In <b>Policies</b>, ask <i>“How many annual leaves can I take?”</i> → grounded answer with source.</li>
+            <li>Switch to <b>HR Manager</b> → <b>Onboarding</b> → add a joiner → tasks auto-created for HR / IT / Admin / L&amp;D.</li>
+            <li>Switch to <b>Department Manager</b> → <b>Approvals</b> → approve the laptop → ticket, notification &amp; audit log update.</li>
+            <li>Submit a <b>DSAR</b> → reference number, identity verification, human review — no automatic data release.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TICKETS ================= -->
+    <section class="view" id="view-tickets">
+      <h1>Tickets</h1>
+      <p class="muted" id="ticketScopeNote"></p>
+      <div class="filters">
+        <label>Department
+          <select id="filterDept"><option value="">All departments</option><option>HR</option><option>IT</option><option>Admin</option><option>Finance</option><option>L&amp;D</option></select></label>
+        <label>Status
+          <select id="filterStatus"><option value="">All statuses</option></select></label>
+        <label>Priority
+          <select id="filterPriority"><option value="">All priorities</option><option>High</option><option>Normal</option><option>Low</option></select></label>
+        <label>Search
+          <input type="text" id="filterSearch" placeholder="Ticket ID or keyword"></label>
+      </div>
+      <div id="ticketList"></div>
+    </section>
+
+    <!-- ================= POLICIES ================= -->
+    <section class="view" id="view-policies">
+      <h1>Company Policies &amp; SOPs</h1>
+      <p class="muted">Ask in simple language. Answers come <b>only</b> from approved policy documents below, with the source shown. If nothing reliable matches, PeopleFlow says so instead of inventing a policy.</p>
+      <div class="ask">
+        <label class="small muted" for="policyInput" style="font-weight:600">POLICY SEARCH</label>
+        <textarea id="policyInput" rows="2" placeholder="e.g. How many annual leaves can I take?"></textarea>
+        <div class="row between" style="margin-top:8px">
+          <span class="tiny muted">Prototype: keyword retrieval over seeded policies. Production: embeddings + pgvector RAG over approved documents.</span>
+          <button class="btn" id="askPolicyBtn">Ask</button>
+        </div>
+        <div class="chips" id="policyChips"></div>
+      </div>
+      <div id="policyAnswer" style="margin-top:14px"></div>
+      <h2 style="margin-top:22px">Approved documents</h2>
+      <div class="grid c2" id="policyDocs"></div>
+    </section>
+
+    <!-- ================= ONBOARDING ================= -->
+    <section class="view" id="view-onboarding">
+      <h1>Onboarding Automation</h1>
+      <p class="muted">HR adds a new joiner once — PeopleFlow automatically creates and assigns tasks for HR, IT, Admin, L&amp;D and the reporting manager, each with an owner and deadline.</p>
+      <div class="card">
+        <h2>Add new joiner</h2>
+        <div class="row">
+          <input type="text" id="joinerName" placeholder="Full name, e.g. Kavya Reddy" style="flex:1;min-width:180px">
+          <select id="joinerDept"><option>Engineering</option><option>Product</option><option>Sales</option><option>Operations</option><option>Finance</option></select>
+          <input type="date" id="joinerDate">
+          <button class="btn" id="addJoinerBtn">Add joiner &amp; generate tasks</button>
+        </div>
+        <p class="tiny muted" style="margin-top:8px" id="joinerRoleNote"></p>
+      </div>
+      <div id="onboardingList"></div>
+    </section>
+
+    <!-- ================= APPROVALS ================= -->
+    <section class="view" id="view-approvals">
+      <h1>Approvals</h1>
+      <p class="muted">Leave, hardware, reimbursement and software-access requests are routed to the correct approver by rule. A human approves or rejects — the AI never approves sensitive actions.</p>
+      <div id="approvalList"></div>
+    </section>
+
+    <!-- ================= DSAR ================= -->
+    <section class="view" id="view-dsar">
+      <h1>DSAR — Personal Data Requests</h1>
+      <p class="muted">Data Subject Access Requests are registered, identity-verified and human-reviewed before anything is shared. <b>No personal data is ever released automatically.</b></p>
+      <div class="card">
+        <h2>Submit a DSAR</h2>
+        <div class="row">
+          <select id="dsarType">
+            <option>Access my personal data</option>
+            <option>Correct my personal data</option>
+            <option>Delete my personal data</option>
+            <option>Export my personal data</option>
+          </select>
+          <input type="text" id="dsarDetail" placeholder="Optional detail, e.g. records from 2025" style="flex:1;min-width:180px">
+          <button class="btn" id="submitDsarBtn">Submit DSAR</button>
+        </div>
+      </div>
+      <div id="dsarList"></div>
+    </section>
+
+    <!-- ================= ANALYTICS ================= -->
+    <section class="view" id="view-analytics">
+      <h1>Analytics</h1>
+      <p class="muted">Every number below is computed live from the actual tickets, approvals and feedback in this app — nothing is invented.</p>
+      <div class="grid c4" id="statCards"></div>
+      <div class="grid c2">
+        <div class="card"><h2>Department workload</h2><div id="deptBars"></div></div>
+        <div class="card"><h2>Automation &amp; satisfaction</h2><div id="autoStats"></div></div>
+      </div>
+      <div class="card">
+        <div class="row between"><h2 style="margin:0">Classifier test</h2>
+          <button class="btn teal small-btn" id="runTestBtn">Run classification test (12 labeled examples)</button></div>
+        <p class="small muted" style="margin-top:6px">Runs labeled synthetic requests through the same classifier used on Home and measures real routing accuracy.</p>
+        <div id="testResults"></div>
+      </div>
+      <div class="card"><h2>Audit trail</h2><p class="small muted">Every important action is recorded here.</p><div id="auditList"></div></div>
+    </section>
+
+    <!-- ================= RULES ================= -->
+    <section class="view" id="view-rules">
+      <h1>Business Rules Engine</h1>
+      <p class="muted">These are the actual rules the classifier and workflow use. Toggle a rule and submit a new request on Home — the behaviour changes immediately. In production these rules live in the FastAPI backend, not the browser.</p>
+      <div class="card"><h2>Workflow rules</h2><div id="rulesList"></div></div>
+      <div class="grid c2">
+        <div class="card">
+          <h2>Department routing rules</h2>
+          <div class="tablewrap"><table>
+            <tr><th>Signals in request</th><th>Department</th></tr>
+            <tr><td>laptop, email access, password, VPN, software</td><td><b>IT</b></td></tr>
+            <tr><td>leave, letter, document, policy, onboarding</td><td><b>HR</b></td></tr>
+            <tr><td>payslip, salary, reimbursement, bank details</td><td><b>Finance</b></td></tr>
+            <tr><td>ID card, desk, chair, office, maintenance</td><td><b>Admin</b></td></tr>
+            <tr><td>training, course, learning, certification</td><td><b>L&amp;D</b></td></tr>
+          </table></div>
+        </div>
+        <div class="card">
+          <h2>SLA &amp; escalation</h2>
+          <div class="tablewrap"><table>
+            <tr><th>Priority</th><th>SLA target</th><th>Escalation</th></tr>
+            <tr><td><span class="badge b-high">High</span></td><td>4 hours</td><td rowspan="3">Overdue tickets get an <b>Escalate</b> action: reassigned to the department manager, employee notified, audit-logged.</td></tr>
+            <tr><td><span class="badge b-normal">Normal</span></td><td>24 hours</td></tr>
+            <tr><td><span class="badge b-low">Low</span></td><td>72 hours</td></tr>
+          </table></div>
+          <p class="small muted" style="margin-top:8px">Priority rule: “urgent / blocked / cannot work / ASAP” → High. “When possible / no rush” → Low.</p>
+        </div>
+      </div>
+      <div class="notice info"><b>Security note:</b> this prototype enforces role access in the UI so you can demo it. Production enforces RBAC server-side in FastAPI on <b>every</b> endpoint (JWT auth, department-level checks) — frontend-only permissions are never trusted.</div>
+    </section>
+
+    <!-- ================= INTEGRATIONS ================= -->
+    <section class="view" id="view-integrations">
+      <h1>Integrations &amp; Architecture</h1>
+      <p class="muted">PeopleFlow <b>orchestrates</b> existing company tools instead of replacing them. Adapters below are clearly-labeled mocks — real connections need authorization, API credentials and testing.</p>
+      <div class="grid c2" id="integrationCards"></div>
+      <div class="card">
+        <h2>Prototype → production roadmap</h2>
+        <div class="tablewrap"><table>
+          <tr><th>Layer</th><th>This prototype</th><th>Production</th></tr>
+          <tr><td>Frontend</td><td>Single-page demo UI</td><td>Next.js + TypeScript + Tailwind</td></tr>
+          <tr><td>Backend</td><td>Client-side rules engine</td><td>Python FastAPI, Pydantic, SQLAlchemy</td></tr>
+          <tr><td>Database</td><td>Synthetic in-memory data</td><td>PostgreSQL + pgvector, Alembic migrations</td></tr>
+          <tr><td>Classification</td><td>Deterministic keyword classifier</td><td>LLM structured-JSON classification, backend-validated, keyword fallback</td></tr>
+          <tr><td>Policy search</td><td>Keyword retrieval</td><td>RAG: embeddings over approved documents, cited sources</td></tr>
+          <tr><td>Auth &amp; security</td><td>Role switcher (UI gating)</td><td>JWT + server-side RBAC on every endpoint, audit logs</td></tr>
+          <tr><td>Integrations</td><td>Mock adapters</td><td>REST API + MCP tools for Keka, Google Workspace, email, LMS</td></tr>
+          <tr><td>Quality</td><td>Built-in classifier test</td><td>Automated tests: auth, permissions, routing, approvals, DSAR, privacy</td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h2>Employee profile</h2>
+        <div class="kv" id="profileCard"></div>
+      </div>
+      <div class="card">
+        <h2>Full lifecycle coverage</h2>
+        <p class="small muted">Recruitment → selection &amp; joining → onboarding → attendance &amp; leave → helpdesk &amp; grievances → payroll support &amp; reimbursement → IT service desk, assets &amp; access → admin services → learning → role-based performance &amp; workload → engagement &amp; announcements → resignation &amp; offboarding → DSAR. Every module in the sidebar works on synthetic demo data with real actions, audit logging and role restrictions.</p>
+        <h3 style="margin-top:14px">Production database entities (PostgreSQL)</h3>
+        <p class="small"><code>users, employees, departments, job_roles, permissions, role_permissions, reporting_relationships, vacancies, candidates, applications, interviews, interview_feedback, onboarding_records, onboarding_tasks, attendance_records, leave_types, leave_balances, leave_requests, requests, tickets, ticket_comments, ticket_assignments, workflows, workflow_steps, workflow_rules, approvals, notifications, policies, policy_versions, document_embeddings (pgvector), payroll_queries, reimbursement_requests, assets, asset_assignments, software_access_requests, training_courses, training_assignments, training_completions, employee_goals, performance_reviews, performance_feedback, development_plans, grievances, exit_records, dsar_requests, integrations, integration_logs, audit_logs</code></p>
+        <h3 style="margin-top:14px">Production API surface (FastAPI, JWT + server-side RBAC on every endpoint)</h3>
+        <div class="tablewrap"><table>
+          <tr><th>Area</th><th>Endpoints</th></tr>
+          <tr><td>Auth</td><td><code>POST /api/auth/login · POST /api/auth/logout · GET /api/auth/me</code></td></tr>
+          <tr><td>Employees &amp; departments</td><td><code>GET/POST /api/employees · GET/PATCH /api/employees/{id} · GET/POST /api/departments</code></td></tr>
+          <tr><td>Requests &amp; AI</td><td><code>POST/GET /api/requests · GET/PATCH /api/requests/{id} · POST /api/requests/{id}/comments · POST /api/ai/classify · POST /api/ai/assistant · POST /api/ai/policy-search</code></td></tr>
+          <tr><td>Approvals &amp; onboarding</td><td><code>GET/POST /api/approvals · PATCH /api/approvals/{id} · POST/GET /api/onboarding · GET /api/onboarding/{id}/tasks</code></td></tr>
+          <tr><td>Performance</td><td><code>POST /api/performance/goals · GET/POST /api/performance/reviews · GET /api/performance/employees/{id}</code></td></tr>
+          <tr><td>Analytics &amp; DSAR</td><td><code>GET /api/analytics/overview · /departments · /requests · POST/GET /api/dsar · PATCH /api/dsar/{id}</code></td></tr>
+        </table></div>
+        <p class="tiny muted" style="margin-top:8px">This page is the working prototype (synthetic data, resets on reload). The production build is Next.js + TypeScript + Tailwind, Python FastAPI + SQLAlchemy + Alembic, PostgreSQL + pgvector, LLM structured-JSON classification with rule fallback, RAG over approved policies, and mock→real integration adapters (Keka, Google Workspace, email, LMS) via REST/MCP only with authorization.</p>
+      </div>
+    </section>
+
+    <!-- ================= EMPLOYEES & DEPARTMENTS ================= -->
+    <section class="view" id="view-employees">
+      <h1>Employees &amp; Departments</h1>
+      <p class="muted">Configurable company structure on synthetic demo data. Salary, bank and identity-document fields are never shown in the directory.</p>
+      <div class="grid c3" id="deptCards"></div>
+      <div class="card">
+        <h2>Add employee</h2>
+        <div class="row">
+          <input type="text" id="empName" placeholder="Full name" style="flex:1;min-width:150px">
+          <input type="text" id="empRole" placeholder="Job role, e.g. QA Engineer" style="flex:1;min-width:150px">
+          <select id="empDept"></select>
+          <input type="text" id="empManager" placeholder="Reporting manager" style="min-width:150px">
+          <input type="text" id="empLocation" placeholder="Location" value="Gurugram" style="width:120px">
+        </div>
+        <div class="row" style="margin-top:10px">
+          <label class="small"><input type="checkbox" id="empOnboard" checked style="width:18px;height:18px;vertical-align:-3px"> Trigger onboarding automation (HR / IT / Admin / L&amp;D / Manager tasks)</label>
+          <button class="btn" id="addEmployeeBtn">Add employee</button>
+        </div>
+        <div id="empMsg"></div>
+      </div>
+      <div class="card"><h2>Employee directory</h2><div class="tablewrap"><table id="empTable"></table></div></div>
+    </section>
+
+    <!-- ================= RECRUITMENT ================= -->
+    <section class="view" id="view-recruitment">
+      <h1>Recruitment</h1>
+      <p class="muted">Pipeline: Applied → Screening → Shortlisted → Interview → Selected / Rejected → Offer → Joining. <b>AI assists</b> with skill-match summaries and interview questions — <b>human recruiters decide</b>; AI never auto-rejects a candidate.</p>
+      <div class="grid c4" id="recruitStats"></div>
+      <div class="card"><h2>Open vacancies</h2><div id="vacancyList"></div></div>
+      <div class="card"><h2>Candidate pipeline</h2><div id="candidateList"></div></div>
+    </section>
+
+    <!-- ================= ATTENDANCE ================= -->
+    <section class="view" id="view-attendance">
+      <h1>Attendance</h1>
+      <p class="muted"><span class="badge b-mock">MOCK DATA</span> Prototype attendance only — no biometric integration is claimed. Corrections go through manager approval like any other request.</p>
+      <div class="card">
+        <h2>Your attendance today</h2>
+        <div class="row"><span id="myAttendance" class="small"></span>
+          <button class="btn teal small-btn" id="checkInBtn">Check in</button>
+          <button class="btn secondary small-btn" id="checkOutBtn">Check out</button>
+          <button class="btn secondary small-btn" id="attendanceFixBtn">Request attendance correction</button></div>
+        <div id="attendanceMsg"></div>
+      </div>
+      <div class="card"><h2>Today — team attendance (mock)</h2><div class="tablewrap"><table id="attendanceTable"></table></div></div>
+    </section>
+
+    <!-- ================= GRIEVANCES ================= -->
+    <section class="view" id="view-grievances">
+      <h1>Grievances &amp; Workplace Concerns</h1>
+      <p class="muted">Confidential submission with restricted case access. Only HR and Super Admin can see the case list; ordinary managers and other employees cannot. Sensitive matters always get human review.</p>
+      <div class="card">
+        <h2>Submit a confidential concern</h2>
+        <div class="row">
+          <select id="grievanceCat"><option>Workplace behaviour</option><option>Manager concern</option><option>Workload / wellbeing</option><option>Policy fairness</option><option>Other confidential concern</option></select>
+        </div>
+        <textarea id="grievanceText" rows="3" placeholder="Describe the concern. This is visible only to authorized HR reviewers." style="margin-top:10px"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn" id="submitGrievanceBtn">Submit confidentially</button>
+        <span class="tiny muted">You receive a case reference to track status. Details are never shown to unauthorized roles.</span></div>
+        <div id="grievanceMsg"></div>
+      </div>
+      <div id="grievanceList"></div>
+    </section>
+
+    <!-- ================= IT ASSETS ================= -->
+    <section class="view" id="view-assets">
+      <h1>IT Asset Management</h1>
+      <p class="muted">Laptops, monitors and peripherals with assignment, condition and return tracking — linked to onboarding issue and offboarding return.</p>
+      <div class="card"><div class="tablewrap"><table id="assetTable"></table></div></div>
+    </section>
+
+    <!-- ================= LEARNING ================= -->
+    <section class="view" id="view-learning">
+      <h1>Learning &amp; Development</h1>
+      <p class="muted">Assigned training with completion tracking. Mandatory courses are assigned automatically during onboarding.</p>
+      <div class="grid c3" id="learningStats"></div>
+      <div class="card"><h2>My assigned training</h2><div id="courseList"></div></div>
+      <div class="card">
+        <h2>Assign training (HR / L&amp;D)</h2>
+        <div class="row">
+          <select id="assignCourse"><option>Code of Conduct Refresher</option><option>Data Privacy &amp; DSAR Awareness</option><option>Advanced Excel</option><option>Leadership Essentials</option><option>Information Security Basics</option></select>
+          <input type="text" id="assignTo" placeholder="Employee name" value="Giridhar Naik" style="min-width:160px">
+          <button class="btn" id="assignTrainingBtn">Assign course</button>
+        </div>
+        <p class="tiny muted" id="assignTrainingNote" style="margin-top:8px"></p>
+      </div>
+    </section>
+
+    <!-- ================= PERFORMANCE ================= -->
+    <section class="view" id="view-performance">
+      <h1>Performance Management</h1>
+      <p class="muted">Role-specific KPIs — never one template for everyone. <b>No surveillance metrics</b> (no keyboard, screen or time-online tracking), no automatic ranking or punishment: AI may summarize, <b>humans make employment decisions</b>, and criteria stay explainable and reviewable.</p>
+      <div class="card">
+        <div class="row between"><h2 style="margin:0">KPI template by job role</h2>
+          <select id="kpiRole" aria-label="Select job role template"></select></div>
+        <div id="kpiList" style="margin-top:10px"></div>
+      </div>
+      <div class="grid c2">
+        <div class="card"><h2>Goals — Giridhar Naik (Software Developer)</h2><div id="goalList"></div></div>
+        <div class="card">
+          <h2>Self-assessment</h2>
+          <textarea id="selfAssess" rows="3" placeholder="Your context: achievements, workload, blockers, support you need…"></textarea>
+          <button class="btn secondary small-btn" id="saveSelfBtn" style="margin-top:8px">Save self-assessment</button>
+          <div id="selfMsg"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Manager review</h2>
+        <div class="row">
+          <input type="text" id="reviewEmployee" value="Giridhar Naik" style="min-width:160px" aria-label="Employee">
+          <select id="reviewRating" aria-label="Overall rating"><option>Exceeds expectations</option><option selected>Meets expectations</option><option>Developing — support plan</option></select>
+        </div>
+        <textarea id="reviewText" rows="3" placeholder="Manager feedback: strengths, development actions, training recommendations…" style="margin-top:10px"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn" id="saveReviewBtn">Save review</button>
+        <span class="tiny muted" id="reviewNote"></span></div>
+        <div id="reviewList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- ================= ANNOUNCEMENTS ================= -->
+    <section class="view" id="view-announcements">
+      <h1>Announcements</h1>
+      <p class="muted">Company and department communication — policy updates, holiday notices, training and reminders.</p>
+      <div class="card">
+        <h2>Post announcement (HR / Admin)</h2>
+        <div class="row">
+          <select id="annScope"><option>Company-wide</option><option>HR</option><option>IT</option><option>Finance</option><option>Admin</option><option>L&amp;D</option></select>
+          <input type="text" id="annTitle" placeholder="Title" style="flex:1;min-width:160px">
+        </div>
+        <textarea id="annBody" rows="2" placeholder="Announcement details…" style="margin-top:10px"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn" id="postAnnBtn">Post announcement</button>
+        <span class="tiny muted" id="annNote"></span></div>
+      </div>
+      <div id="annList"></div>
+    </section>
+
+    <!-- ================= OFFBOARDING ================= -->
+    <section class="view" id="view-offboarding">
+      <h1>Resignation &amp; Offboarding</h1>
+      <p class="muted">A resignation automatically generates handover, asset-return, access-revocation, clearance, settlement and exit-interview tasks. Access revocation and financial settlement always require authorized human action.</p>
+      <div class="card">
+        <h2>Submit resignation</h2>
+        <div class="row">
+          <input type="text" id="exitName" placeholder="Employee name" style="flex:1;min-width:160px">
+          <label class="small">Last working day <input type="date" id="exitDate"></label>
+          <button class="btn" id="submitExitBtn">Submit &amp; generate exit tasks</button>
+        </div>
+      </div>
+      <div id="exitList"></div>
+    </section>
+
+
+    <!-- ================= LEAVE & PAYROLL (final build) ================= -->
+    <section class="view" id="view-leavepayroll">
+      <h1>Leave, Payroll &amp; Documents</h1>
+      <p class="muted">Configurable company rules, manager approval, and read-only payroll support. PeopleFlow never calculates or changes salaries.</p>
+      <div class="grid c3">
+        <div class="card"><h2>🌴 Annual leave</h2><p style="font-size:30px;font-weight:800;margin:0"><span id="finalLeaveBalance">13</span><span class="small muted"> / 18 days left</span></p><p class="small muted">Apply from Home — balance is validated by rule before manager approval.</p></div>
+        <div class="card"><h2>🤒 Sick leave</h2><p style="font-size:30px;font-weight:800;margin:0">9<span class="small muted"> / 12 days left</span></p><p class="small muted">Medical certificate required beyond 2 consecutive days (sample rule).</p></div>
+        <div class="card"><h2>🏠 Work from home</h2><p style="font-size:30px;font-weight:800;margin:0">2<span class="small muted"> days / week</span></p><p class="small muted">Manager approval, core hours 10 AM–4 PM (WFH Policy v2.0).</p></div>
+      </div>
+      <div class="grid c2">
+        <div class="card"><h2>📅 Holiday calendar</h2>
+          <div class="kv">
+            <div><b>25 Dec 2026</b>Christmas Day</div>
+            <div><b>1 Jan 2027</b>New Year's Day</div>
+            <div><b>26 Jan 2027</b>Republic Day</div>
+            <div><b>15 Aug 2027</b>Independence Day</div>
+          </div><p class="tiny muted">Sample calendar — HR configures the real one per location.</p></div>
+        <div class="card"><h2>🧾 Payroll calendar</h2>
+          <div class="kv">
+            <div><b>Salary credit</b>Last working day of the month</div>
+            <div><b>Payslip available</b>Within 2 working days of credit</div>
+            <div><b>Reimbursement</b>Within 7 working days of approval</div>
+            <div><b>Visibility</b>Only you + authorized Finance staff</div>
+          </div></div>
+      </div>
+      <div class="card"><h2>📄 Document &amp; payroll requests</h2>
+        <p class="small muted">Each button creates a tracked, correctly routed ticket — try one, then open Tickets.</p>
+        <div class="row" style="flex-wrap:wrap">
+          <button class="btn secondary small-btn" data-doc-req="I need my payslip for this month">Request payslip</button>
+          <button class="btn secondary small-btn" data-doc-req="I need an experience letter">Experience letter</button>
+          <button class="btn secondary small-btn" data-doc-req="I need a relieving letter">Relieving letter</button>
+          <button class="btn secondary small-btn" data-doc-req="I need my tax document Form 16">Tax document (Form 16)</button>
+          <button class="btn secondary small-btn" data-doc-req="Reimbursement for my travel expense with receipts">Reimbursement claim</button>
+          <button class="btn secondary small-btn" data-doc-req="My salary deduction looks wrong, please check">Salary deduction query</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROFILE & SETTINGS (final build) ================= -->
+    <section class="view" id="view-settings">
+      <h1>Profile &amp; Settings</h1>
+      <div class="grid c2">
+        <div class="card"><h2>👤 My profile</h2><div class="kv" id="finalProfile"></div></div>
+        <div class="card"><h2>🔔 Notification preferences</h2>
+          <label class="row small"><input type="checkbox" checked id="prefInApp"> In-app notifications</label>
+          <label class="row small"><input type="checkbox" checked id="prefEmail"> Email notifications</label>
+          <label class="row small"><input type="checkbox" checked id="prefApproval"> Approval reminders</label>
+          <label class="row small"><input type="checkbox" id="prefDigest"> Weekly digest instead of instant emails</label>
+          <div class="row" style="margin-top:10px"><button class="btn teal small-btn" id="savePrefsBtn">Save preferences</button>
+          <button class="btn secondary small-btn" id="darkBtn2">🌙 Toggle dark mode</button></div>
+        </div>
+      </div>
+      <div class="card"><h2>🔐 Security model</h2>
+        <p class="small">Demo sign-in uses synthetic accounts. The production design (in the project folder) enforces:
+        hashed passwords, JWT/session authentication, server-side role-based permissions on every endpoint,
+        department-level restrictions, payroll/DSAR/grievance confidentiality, file-access authorization,
+        rate limiting, secret management via environment variables, and a full audit log.
+        AI only recommends routing — backend rules decide, and AI never approves sensitive requests.</p>
+      </div>
+    </section>
+
+    <!-- ================= COMPLETE PROJECT MAP (final build) ================= -->
+    <section class="view" id="view-projectmap">
+      <h1>Complete Project Map</h1>
+      <p class="muted">Every module from the master prompt, and where to demo it in this final file.</p>
+      <div class="card" style="overflow-x:auto"><table class="map">
+        <tr><th>#</th><th>Module</th><th>Demo it here</th><th>Status in final file</th></tr>
+        <tr><td>1</td><td>Auth &amp; employee management (8 roles)</td><td>Sign-in screen, role switcher, Employees, Profile</td><td>✅ Working (demo auth)</td></tr>
+        <tr><td>2</td><td>Smart natural-language requests</td><td>Home smart request box + examples</td><td>✅ Working</td></tr>
+        <tr><td>3</td><td>Ticket management (SLA, filters, comments, feedback)</td><td>Tickets</td><td>✅ Working</td></tr>
+        <tr><td>4</td><td>Policy / SOP knowledge base (grounded answers + sources)</td><td>Policies</td><td>✅ Working (sample docs)</td></tr>
+        <tr><td>5</td><td>Approval workflow automation</td><td>Approvals + Rules Engine</td><td>✅ Working</td></tr>
+        <tr><td>6</td><td>Onboarding automation</td><td>Onboarding, Recruitment convert</td><td>✅ Working</td></tr>
+        <tr><td>7</td><td>Leave management</td><td>Home leave card, Leave &amp; Payroll</td><td>✅ Working</td></tr>
+        <tr><td>8</td><td>Payroll support &amp; documents</td><td>Leave &amp; Payroll, Home payroll card</td><td>✅ Working (synthetic)</td></tr>
+        <tr><td>9</td><td>DSAR management</td><td>DSAR</td><td>✅ Working</td></tr>
+        <tr><td>10</td><td>Notifications</td><td>Bell icon, Profile &amp; Settings preferences</td><td>✅ Working (in-app)</td></tr>
+        <tr><td>11</td><td>Analytics &amp; reporting</td><td>Analytics (computed from live demo data)</td><td>✅ Working</td></tr>
+        <tr><td>12</td><td>Integration management</td><td>Integrations &amp; Architecture</td><td>🧪 Mock adapters, labelled</td></tr>
+        <tr><td>+</td><td>Lifecycle extras</td><td>Recruitment, Attendance, Learning, Performance, Assets, Grievances, Announcements, Offboarding</td><td>✅ Working</td></tr>
+      </table></div>
+      <div class="card"><h2>🏗 Production architecture (project folder)</h2>
+        <p class="small">Next.js + TypeScript + Tailwind frontend · FastAPI + Pydantic + SQLAlchemy + Alembic backend ·
+        PostgreSQL + pgvector · LLM provider abstraction with structured JSON classification and deterministic fallback ·
+        RAG over approved policies only · integration adapters (Keka, Google Sheets/Workspace, email, LMS) that stay
+        mock until real credentials are authorized and tested. The folder includes the tested classifier, demo API,
+        database schema, requirements, architecture, demo script and phase plan.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============================== STATE ============================== */
+var HOUR = 3600e3, DAY = 24*HOUR, now = Date.now();
+var ROLES = {
+  employee:{name:"Giridhar Naik", title:"Employee", dept:"Engineering", id:"EMP-1042", initials:"GN", manager:"Rahul Mehta"},
+  hr:{name:"Priya Sharma", title:"HR Manager", dept:"HR", id:"EMP-0210", initials:"PS", manager:"—"},
+  manager:{name:"Rahul Mehta", title:"Department Manager", dept:"Engineering", id:"EMP-0087", initials:"RM", manager:"—"},
+  it:{name:"Amit Verma", title:"IT Support", dept:"IT", id:"EMP-0331", initials:"AV", manager:"Sana Khan"},
+  finance:{name:"Neha Gupta", title:"Finance / Payroll", dept:"Finance", id:"EMP-0455", initials:"NG", manager:"Vikram Rao"},
+  hradmin:{name:"Kavita Rao", title:"HR Administrator", dept:"HR", id:"EMP-0215", initials:"KR", manager:"Priya Sharma"},
+  adminstaff:{name:"Rohan Das", title:"Admin Staff", dept:"Admin", id:"EMP-0512", initials:"RD", manager:"Sana Khan"},
+  admin:{name:"System Admin", title:"Super Administrator", dept:"IT", id:"EMP-0001", initials:"SA", manager:"—"}
+};
+var currentRole = "employee";
+var STATUSES = ["Submitted","Under Review","Needs Human Review","Pending Approval","Assigned","In Progress","Waiting for Employee","Resolved","Closed","Rejected"];
+var DEPTS = ["HR","IT","Admin","Finance","L&D"];
+var ASSIGNEES = {HR:"Priya Sharma (HR)",IT:"Amit Verma (IT)",Admin:"Rohan Das (Admin)",Finance:"Neha Gupta (Finance)","L&D":"Sara Thomas (L&D)"};
+var SLA = {High:4, Normal:24, Low:72};
+
+var rules = {
+  hardwareApproval:{on:true,label:"Hardware requests require manager approval",desc:"Laptop / equipment requests create a manager approval before IT fulfils them."},
+  softwareApproval:{on:true,label:"Software access requires manager approval",desc:"Access provisioning is approval-gated; accounts are never provisioned automatically."},
+  leaveApproval:{on:true,label:"Leave requires manager approval",desc:"Leave is validated against balance, then routed to the reporting manager."},
+  reimbursementApproval:{on:true,label:"Reimbursement requires manager approval",desc:"Expense claims need manager approval before Finance processes payment."},
+  urgentPriority:{on:true,label:"Urgent keywords raise priority to High",desc:"“urgent”, “blocked”, “cannot work”, “ASAP” → High priority, 4-hour SLA."},
+  duplicateCheck:{on:true,label:"Duplicate detection before ticket creation",desc:"Similar open tickets from the same employee trigger a warning instead of a duplicate."},
+  humanReview:{on:true,label:"Human-in-the-loop for low confidence & sensitive requests",desc:"Confidence below 70%, payroll, bank-detail and DSAR requests go to Needs Human Review. Staff can correct routing."},
+  leaveValidation:{on:true,label:"Leave validation against balance",desc:"Leave days cannot exceed the employee's remaining balance (18 annual / 12 sick per policy)."}
+};
+
+var ticketSeq = 111, approvalSeq = 51, dsarSeq = 8;
+var tickets = [
+ {id:"PF-101",text:"VPN keeps disconnecting when I work from home",requester:"Giridhar Naik",dept:"IT",category:"Network / VPN",priority:"Normal",status:"In Progress",created:now-5*HOUR,confidence:92,approval:false,assignee:ASSIGNEES.IT},
+ {id:"PF-102",text:"Apply for 3 days annual leave next month",requester:"Ananya Iyer",dept:"HR",category:"Leave Request",priority:"Normal",status:"Pending Approval",created:now-9*HOUR,confidence:95,approval:true,assignee:ASSIGNEES.HR},
+ {id:"PF-103",text:"My salary credit looks less this month, please check the deduction",requester:"Rohit Malhotra",dept:"Finance",category:"Payroll Query",priority:"Normal",status:"Needs Human Review",created:now-7*HOUR,confidence:88,approval:false,sensitive:true,assignee:ASSIGNEES.Finance},
+ {id:"PF-104",text:"I need a replacement laptop, my current one has a cracked screen",requester:"Priya Nair",dept:"IT",category:"Hardware Request",priority:"Normal",status:"Pending Approval",created:now-12*HOUR,confidence:94,approval:true,assignee:ASSIGNEES.IT},
+ {id:"PF-105",text:"Office chair at my desk is broken, please replace it",requester:"Karan Singh",dept:"Admin",category:"Office Facilities",priority:"Normal",status:"Submitted",created:now-80*HOUR,confidence:90,approval:false,assignee:ASSIGNEES.Admin},
+ {id:"PF-106",text:"Enroll me in the advanced Excel training course",requester:"Sneha Kulkarni",dept:"L&D",category:"Training Request",priority:"Low",status:"Assigned",created:now-26*HOUR,confidence:91,approval:false,assignee:ASSIGNEES["L&D"]},
+ {id:"PF-107",text:"Travel reimbursement for the client visit to Delhi",requester:"Giridhar Naik",dept:"Finance",category:"Reimbursement",priority:"Normal",status:"Resolved",created:now-3*DAY,resolved:now-2*DAY,confidence:93,approval:true,assignee:ASSIGNEES.Finance},
+ {id:"PF-108",text:"I cannot access my company email after password reset",requester:"Vikram Rao",dept:"IT",category:"Account Access",priority:"High",status:"Resolved",created:now-2*DAY,resolved:now-2*DAY+3*HOUR,confidence:96,approval:false,assignee:ASSIGNEES.IT},
+ {id:"PF-109",text:"I need an experience letter for my records",requester:"Meera Joshi",dept:"HR",category:"Document Request",priority:"Low",status:"Resolved",created:now-4*DAY,resolved:now-3*DAY,confidence:94,approval:false,assignee:ASSIGNEES.HR},
+ {id:"PF-110",text:"Please give me access to the design tool for the new project",requester:"Arjun Patil",dept:"IT",category:"Software Access",priority:"Normal",status:"Pending Approval",created:now-6*HOUR,confidence:89,approval:true,assignee:ASSIGNEES.IT}
+];
+var approvals = [
+ {id:"APR-48",ticketId:"PF-102",approver:"Rahul Mehta (Manager)",status:"Pending",created:now-9*HOUR},
+ {id:"APR-49",ticketId:"PF-104",approver:"Rahul Mehta (Manager)",status:"Pending",created:now-12*HOUR},
+ {id:"APR-50",ticketId:"PF-110",approver:"Rahul Mehta (Manager)",status:"Pending",created:now-6*HOUR}
+];
+var feedback = [
+ {ticketId:"PF-107",rating:5,comment:"Reimbursement processed without any follow-up. Great!",by:"Giridhar Naik"},
+ {ticketId:"PF-108",rating:4,comment:"Email access restored the same day.",by:"Vikram Rao"},
+ {ticketId:"PF-109",rating:5,comment:"Letter received quickly, thank you HR.",by:"Meera Joshi"}
+];
+var notifications = [
+ {text:"PF-101 (VPN) is In Progress with IT Support.",time:now-4*HOUR,read:false},
+ {text:"PF-107 reimbursement was resolved. You can rate the resolution.",time:now-2*DAY,read:false}
+];
+var audit = [
+ {time:now-80*HOUR,actor:"System",action:"PF-105 created and routed to Admin (Office Facilities, 90% confidence)"},
+ {time:now-12*HOUR,actor:"System",action:"PF-104 routed to IT; manager approval APR-49 created by rule"},
+ {time:now-7*HOUR,actor:"System",action:"PF-103 flagged sensitive (payroll) → Needs Human Review"},
+ {time:now-2*DAY,actor:"Neha Gupta (Finance)",action:"PF-107 marked Resolved"}
+];
+var dsars = [
+ {ref:"DSAR-2026-007",type:"Access my personal data",requester:"Meera Joshi",identity:"Verified",status:"Human Review Required",created:now-3*DAY,due:now+27*DAY}
+];
+var onboarding = [{
+  name:"Divya Menon", dept:"Product", date:new Date(now+2*DAY).toISOString().slice(0,10),
+  tasks:makeOnboardingTasks(1)
+}];
+var leaveBalance = 13;
+var pendingDuplicate = null; /* {text, cls, existingId} */
+var starDraft = {}; /* ticketId -> rating */
+
+function makeOnboardingTasks(doneCount){
+  var defs = [
+    ["Collect & verify documents (ID, education, bank proof)","HR","Priya Sharma",-2],
+    ["Send offer & joining-date confirmation","HR","Priya Sharma",-1],
+    ["Create company email account","IT","Amit Verma",0],
+    ["Assign laptop & peripherals","IT","Amit Verma",0],
+    ["Grant role-based software access (after approval)","IT","Amit Verma",1],
+    ["Issue employee ID card & desk allocation","Admin","Rohan Das",0],
+    ["Policy acknowledgement (handbook, code of conduct)","HR","Priya Sharma",1],
+    ["Product & department induction training","L&D","Sara Thomas",3],
+    ["Manager introduction & first-week plan","Manager","Rahul Mehta",1]
+  ];
+  return defs.map(function(d,i){return {label:d[0],ownerDept:d[1],owner:d[2],dueOffset:d[3],done:i<doneCount};});
+}
+
+var POLICIES = [
+ {name:"Leave Policy v3.2",cat:"HR",keys:["leave","annual","sick","holiday","vacation","days off","casual"],
+  text:"Employees receive 18 annual leave days and 12 sick leave days per calendar year. Annual leave should be applied at least 3 working days in advance and requires manager approval. Unused annual leave up to 5 days can be carried forward to the next year."},
+ {name:"Payroll Schedule & Payslip SOP",cat:"Finance",keys:["salary","payroll","payslip","credited","pay day","deduction"],
+  text:"Salary is credited on the last working day of every month. Payslips are available in the employee portal within 2 working days of salary credit. Payroll queries are handled by Finance and are never visible to other employees."},
+ {name:"Work From Home Policy v2.0",cat:"HR",keys:["work from home","wfh","remote","hybrid"],
+  text:"Employees may work from home up to 2 days per week with manager approval. WFH requests must be submitted one day in advance. Employees must be reachable during core hours, 10 AM to 4 PM."},
+ {name:"Reimbursement Policy v1.8",cat:"Finance",keys:["reimbursement","expense","travel","claim","receipt","cab","food"],
+  text:"Business travel and approved expenses are reimbursed within 7 working days of manager approval. Claims must be submitted within 30 days with receipts attached. Cab expenses for late-night work after 9 PM are fully reimbursable."},
+ {name:"IT Access & Equipment SOP",cat:"IT",keys:["laptop","access","password","email","software","vpn","account","equipment"],
+  text:"New laptops are issued by IT within 2 working days of manager approval. Software access requests require manager approval and are provisioned by IT within 1 working day. Password resets are self-service; account lockouts are resolved by IT Support within 4 working hours."}
+];
+
+var INTEGRATIONS = [
+ {name:"Keka HRMS",desc:"Employee records, leave balances and attendance stay in Keka; PeopleFlow orchestrates requests on top.",status:"Mock adapter — not connected"},
+ {name:"Google Workspace / Sheets",desc:"Onboarding trackers and policy documents synced via Sheets / Drive APIs.",status:"Mock adapter — not connected"},
+ {name:"Email Notifications",desc:"Approval and status-update emails via the company mail provider.",status:"Mock adapter — not connected"},
+ {name:"Learning Management System",desc:"Training enrolment and completion tracking for L&D tasks.",status:"Mock adapter — not connected"}
+];
+
+/* ============================== HELPERS ============================== */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function me(){return ROLES[currentRole];}
+function fmtDate(t){return new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short"});}
+function ago(t){var h=Math.round((Date.now()-t)/HOUR);if(h<1)return"just now";if(h<24)return h+"h ago";return Math.round(h/24)+"d ago";}
+function dueOf(t){return t.created + SLA[t.priority]*HOUR;}
+function isOpen(t){return ["Resolved","Closed","Rejected"].indexOf(t.status)===-1;}
+function isOverdue(t){return isOpen(t) && Date.now()>dueOf(t);}
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("show");},3200);}
+function notify(text){notifications.unshift({text:text,time:Date.now(),read:false});}
+function logAudit(action){audit.unshift({time:Date.now(),actor:me().name+" ("+me().title+")",action:action});}
+function ticketById(id){for(var i=0;i<tickets.length;i++)if(tickets[i].id===id)return tickets[i];return null;}
+
+/* ============================== CLASSIFIER ============================== */
+/* Deterministic classifier — production swaps in an LLM returning the same
+   structured JSON, validated by backend rules before anything is created. */
+function classify(raw){
+  var t = " "+raw.toLowerCase()+" ";
+  function has(words){return words.some(function(w){return t.indexOf(w)>-1;});}
+  var dept="HR", category="General Request", confidence=55, approval=false, sensitive=false, reason="No strong department signal found — routed to HR for triage.";
+
+  if(has(["personal data","dsar","delete my data","my data"])){
+    dept="HR";category="DSAR / Privacy Request";confidence=90;sensitive=true;
+    reason="Personal-data request — identity verification and human review are mandatory.";
+  } else if(has(["bank detail","bank account","ifsc"])){
+    dept="Finance";category="Bank Details Update";confidence=92;sensitive=true;approval=true;
+    reason="Bank-detail change is sensitive — human review plus approval required.";
+  } else if(has(["payslip","salary","payroll","deduction","credited"])){
+    dept="Finance";category="Payroll Query";confidence=90;sensitive=true;
+    reason="Payroll questions are confidential — Finance only, human review required.";
+  } else if(has(["reimbursement","reimburse","expense","travel claim","cab fare"])){
+    dept="Finance";category="Reimbursement";confidence=93;
+    approval=rules.reimbursementApproval.on;
+    reason="Expense claim → Finance, after manager approval (rule).";
+  } else if(has(["laptop","monitor","keyboard","mouse","headset","equipment","hardware","charger"])){
+    dept="IT";category="Hardware Request";confidence=94;
+    approval=rules.hardwareApproval.on;
+    reason="Equipment request → IT queue"+(approval?", manager approval required by rule.":", approval rule is OFF.");
+  } else if(has(["how many leaves","how many leave","leave balance","casual leaves do i","leaves do i have","leaves left"])){
+    dept="HR";category="Leave Balance Query";confidence=95;
+    reason="Leave-balance question — answered from your own authorized record.";
+  } else if(has(["workplace issue","workplace concern","grievance","harassment","complaint against","report a workplace","bullying"])){
+    dept="HR";category="Grievance (Confidential)";confidence=92;sensitive=true;
+    reason="Workplace concern — confidential route, restricted HR review only.";
+  } else if(has(["training status","my training","courses assigned","training progress"])){
+    dept="L&D";category="Training Status Query";confidence=93;
+    reason="Training-status question — answered from your assigned courses.";
+  } else if(has(["joining next","i am joining","i'm joining","new joiner","what do i need to complete","joining on"])){
+    dept="HR";category="Onboarding Query";confidence=90;
+    reason="Joining question — onboarding checklist shown.";
+  } else if(has(["attendance correction","missing attendance","check-in","check in","late arrival"])){
+    dept="HR";category="Attendance Correction";confidence=90;approval=true;
+    reason="Attendance correction → HR with manager approval.";
+  } else if(has(["software access","access to","tool access","license","licence","jira","figma","github"])){
+    dept="IT";category="Software Access";confidence=90;
+    approval=rules.softwareApproval.on;
+    reason="Access provisioning → IT, approval-gated; never auto-provisioned.";
+  } else if(has(["email","password","login","account","vpn","locked","cannot access","can't access","wifi","internet"])){
+    dept="IT";category="Account Access";confidence=92;
+    reason="Account/connectivity problem → IT Support queue.";
+  } else if(has(["leave","vacation","day off","days off","sick"])){
+    dept="HR";category="Leave Request";confidence=94;
+    approval=rules.leaveApproval.on;
+    reason="Leave → HR, validated against balance, manager approves.";
+  } else if(has(["experience letter","relieving letter","letter","document","certificate","bonafide"])){
+    dept="HR";category="Document Request";confidence=90;
+    reason="Employee document → HR.";
+  } else if(has(["id card","desk","chair","office","maintenance","ac not","parking","canteen","washroom"])){
+    dept="Admin";category="Office Facilities";confidence=89;
+    reason="Facilities/Admin issue → Admin queue.";
+  } else if(has(["training","course","learning","certification","workshop","upskill"])){
+    dept="L&D";category="Training Request";confidence=90;
+    reason="Learning request → L&D.";
+  } else if(has(["policy","holiday","work from home","wfh","rule"])){
+    dept="HR";category="Policy Query";confidence=82;
+    reason="Policy question → HR (try Policies tab for an instant sourced answer).";
+  }
+
+  var priority="Normal";
+  if(rules.urgentPriority.on && has(["urgent","blocked","cannot work","can't work","asap","immediately","critical"]))
+    priority="High";
+  else if(has(["when possible","no rush","whenever","low priority"]))
+    priority="Low";
+
+  return {dept:dept,category:category,priority:priority,approval:approval,
+          confidence:confidence,sensitive:sensitive,reason:reason};
+}
+
+function similarity(a,b){
+  var stop={i:1,my:1,the:1,a:1,to:1,for:1,me:1,please:1,need:1,want:1,is:1,of:1,and:1};
+  function toks(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(function(w){return w.length>2&&!stop[w];});}
+  var A=toks(a),B=toks(b);if(!A.length||!B.length)return 0;
+  var hit=A.filter(function(w){return B.indexOf(w)>-1;}).length;
+  return hit/Math.max(A.length,B.length);
+}
+
+/* ============================== TICKET CREATION ============================== */
+function createTicket(text, cls, requester){
+  var needsReview = rules.humanReview.on && (cls.sensitive || cls.confidence<70);
+  var status = needsReview ? "Needs Human Review" : (cls.approval ? "Pending Approval" : "Assigned");
+  var t = {id:"PF-"+(ticketSeq++), text:text, requester:requester||me().name,
+    dept:cls.dept, category:cls.category, priority:cls.priority, status:status,
+    created:Date.now(), confidence:cls.confidence, approval:cls.approval,
+    sensitive:!!cls.sensitive, assignee:ASSIGNEES[cls.dept]};
+  tickets.unshift(t);
+  var approvalId=null;
+  if(cls.approval){
+    approvalId="APR-"+(approvalSeq++);
+    approvals.unshift({id:approvalId,ticketId:t.id,approver:"Rahul Mehta (Manager)",status:"Pending",created:Date.now()});
+  }
+  notify(t.id+" created and routed to "+t.dept+" ("+t.category+"). Status: "+t.status+".");
+  audit.unshift({time:Date.now(),actor:"System (rules engine)",
+    action:t.id+" auto-routed to "+t.dept+" / "+t.category+" ("+t.confidence+"% confidence)"+(approvalId?"; approval "+approvalId+" created":"")+(needsReview?"; flagged Needs Human Review":"")});
+  return t;
+}
+
+/* Universal assistant: questions answered from the employee's own records
+   or routed confidentially, instead of creating a generic ticket. */
+function handleSpecialIntent(text, cls){
+  var box=$("classifyResult");
+  if(cls.category==="Leave Balance Query"){
+    box.innerHTML='<div class="card" style="border-color:var(--teal)"><h2>🌴 Your leave balance</h2>'+
+      '<div class="kv"><div><b>Annual leave</b>'+leaveBalance+' of 18 days remaining</div>'+
+      '<div><b>Sick leave</b>9 of 12 days remaining</div></div>'+
+      '<p class="small muted">📘 Source: Leave Policy v3.2 (18 annual / 12 sick days per year, manager approval required). Only your own balance is shown.</p>'+
+      '<button class="btn teal small-btn" id="intentLeaveBtn">Apply for leave</button></div>';
+    $("intentLeaveBtn").onclick=function(){$("leaveDays").focus();$("leaveDays").scrollIntoView({behavior:"smooth",block:"center"});};
+    logAudit("Leave-balance question answered from own record ("+leaveBalance+" annual days left)");
+    return true;
+  }
+  if(cls.category==="Training Status Query"){
+    var mine=courses.filter(function(c){return c.assignee===me().name;});
+    var done=mine.filter(function(c){return c.progress>=100;}).length;
+    box.innerHTML='<div class="card" style="border-color:var(--teal)"><h2>🎓 Your training status</h2>'+
+      '<p>'+done+' of '+mine.length+' assigned courses complete.</p>'+
+      mine.map(function(c){return '<div class="small" style="margin:6px 0"><b>'+esc(c.name)+'</b> — '+c.progress+'%'+(c.mandatory?' · mandatory':'')+'</div>';}).join("")+
+      '<button class="btn teal small-btn" data-goto="learning" style="margin-top:8px">Open Learning</button></div>';
+    bindGoto(); logAudit("Training-status question answered ("+done+"/"+mine.length+" complete)");
+    return true;
+  }
+  if(cls.category==="Grievance (Confidential)"){
+    $("grievanceText").value=text;
+    showView("grievances");
+    $("grievanceMsg").innerHTML='<div class="notice info">🔒 Routed confidentially. Review and submit below — only authorized HR reviewers can see this; it is <b>not</b> created as a normal ticket.</div>';
+    logAudit("Workplace concern routed to confidential grievance form (no public ticket created)");
+    toast("Routed to confidential grievance form");
+    return true;
+  }
+  if(cls.category==="Onboarding Query"){
+    box.innerHTML='<div class="card" style="border-color:var(--teal)"><h2>🧭 Welcome — your joining checklist</h2>'+
+      '<div class="steps">'+["Documents verified by HR","Company email & laptop (IT)","ID card & desk (Admin)","Policy acknowledgement","Induction training (L&D)","Manager introduction"].map(function(s){return '<span class="step">'+s+'</span>';}).join('<span class="arrow">→</span>')+'</div>'+
+      '<p class="small muted" style="margin-top:10px">These tasks are auto-created for HR, IT, Admin, L&amp;D and your manager when HR adds you as a joiner.</p>'+
+      '<button class="btn teal small-btn" data-goto="onboarding">View onboarding</button></div>';
+    bindGoto(); logAudit("Joining question answered with onboarding checklist");
+    return true;
+  }
+  return false;
+}
+
+function submitRequest(force){
+  var text=$("askInput").value.trim();
+  if(!text){toast("Please describe your request first.");$("askInput").focus();return;}
+  var cls=classify(text);
+  if(!force && handleSpecialIntent(text,cls)){
+    $("askInput").value=""; $("dupWarning").innerHTML="";
+    renderAudit(); renderNotifications(); renderBadges();
+    if(cls.category!=="Grievance (Confidential)")
+      $("classifyResult").scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  if(rules.duplicateCheck.on && !force){
+    var dup=null;
+    tickets.forEach(function(t){
+      if(isOpen(t)&&t.requester===me().name&&similarity(text,t.text)>=0.45) dup=t;
+    });
+    if(dup){
+      pendingDuplicate={text:text,cls:cls,existingId:dup.id};
+      $("dupWarning").innerHTML='<div class="notice warn"><b>Possible duplicate:</b> you already have an open ticket '+
+        '<b>'+dup.id+'</b> — “'+esc(dup.text)+'” ('+esc(dup.status)+', '+esc(dup.dept)+').<div class="row" style="margin-top:10px">'+
+        '<button class="btn secondary small-btn" id="dupViewBtn">View existing ticket</button>'+
+        '<button class="btn small-btn" id="dupCreateBtn">Create anyway</button></div></div>';
+      $("dupViewBtn").onclick=function(){showView("tickets");};
+      $("dupCreateBtn").onclick=function(){$("dupWarning").innerHTML="";submitRequest(true);};
+      logAudit("Duplicate warning shown for a new request matching "+dup.id);
+      renderAudit(); return;
+    }
+  }
+  $("dupWarning").innerHTML="";
+  var t=createTicket(text,cls);
+  $("askInput").value="";
+  showClassification(t,cls);
+  toast("Ticket "+t.id+" created → routed to "+t.dept);
+  renderAll();
+}
+
+function showClassification(t,cls){
+  var steps=["Request received","Classified: "+cls.dept+" / "+cls.category,"Rules checked",
+    cls.approval?"Approval requested":"No approval needed","Ticket "+t.id+" → "+cls.dept+" queue","Employee notified"];
+  $("classifyResult").innerHTML =
+   '<div class="card" style="border-color:var(--teal)"><div class="row between"><h2 style="margin:0">✅ '+t.id+' created — routed to '+esc(cls.dept)+'</h2>'+
+   '<span class="badge '+(t.status==="Needs Human Review"?"b-review":"b-ok")+'">'+esc(t.status)+'</span></div>'+
+   '<p class="small muted" style="margin-top:6px">“'+esc(t.text)+'”</p>'+
+   '<div class="kv">'+
+   '<div><b>Department</b>'+esc(cls.dept)+'</div>'+
+   '<div><b>Category</b>'+esc(cls.category)+'</div>'+
+   '<div><b>Priority</b><span class="badge b-'+cls.priority.toLowerCase()+'">'+cls.priority+'</span> · SLA '+SLA[cls.priority]+'h</div>'+
+   '<div><b>Approval required</b>'+(cls.approval?"Yes — sent to Rahul Mehta (Manager)":"No")+'</div>'+
+   '<div><b>Classification confidence</b>'+cls.confidence+'%'+(cls.confidence<70?" (low → human review)":"")+'</div>'+
+   '<div><b>Assigned to</b>'+esc(t.assignee)+'</div></div>'+
+   '<p class="small"><b>Why:</b> '+esc(cls.reason)+'</p>'+
+   '<div class="steps">'+steps.map(function(s){return '<span class="step done">'+esc(s)+'</span>';}).join('<span class="arrow">→</span>')+'</div>'+
+   '<details style="margin-top:12px"><summary class="small" style="cursor:pointer;font-weight:600">Structured classification (what the LLM returns in production)</summary>'+
+   '<pre>'+esc(JSON.stringify({department:cls.dept,category:cls.category,priority:cls.priority,requires_approval:cls.approval,confidence:cls.confidence/100,reason:cls.reason},null,2))+'</pre>'+
+   '<p class="tiny muted">The AI only recommends this. Backend rules validate department, priority, approval and permissions before any action — AI never approves sensitive requests.</p></details></div>';
+  $("classifyResult").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+/* ============================== ROLE GATING ============================== */
+function canSeeTicket(t){
+  if(currentRole==="admin"||currentRole==="manager")return true;
+  if(t.requester===me().name)return true;
+  if(currentRole==="hr"||currentRole==="hradmin")return ["HR","Admin","L&D"].indexOf(t.dept)>-1;
+  if(currentRole==="adminstaff")return t.dept==="Admin";
+  if(currentRole==="it")return t.dept==="IT";
+  if(currentRole==="finance")return t.dept==="Finance";
+  return false; /* employee: own only */
+}
+function scopeNote(){
+  return {employee:"You see only your own requests. Other employees' tickets, payroll and DSAR records are restricted.",
+    hr:"HR queue: HR, Admin and L&D tickets, plus your own requests.",
+    manager:"Manager view: all department queues and pending approvals.",
+    it:"IT queue: IT tickets only, plus your own requests. Payroll/DSAR are restricted.",
+    finance:"Finance queue: Finance tickets only, plus your own requests.",
+    hradmin:"HR Admin queue: HR, Admin and L&D tickets, plus your own requests.",
+    adminstaff:"Admin queue: Admin/facilities tickets only, plus your own requests.",
+    admin:"Super Admin: full visibility across all departments."}[currentRole];
+}
+function isStaff(){return currentRole!=="employee";}
+
+/* ============================== RENDER: TICKETS ============================== */
+function ticketCard(t,compact){
+  var overdue=isOverdue(t);
+  var fb=feedback.filter(function(f){return f.ticketId===t.id;})[0];
+  var html='<div class="ticket"><div class="ticket-head"><div><span class="ticket-id">'+t.id+'</span> '+
+    '<span class="badge b-dept">'+esc(t.dept)+'</span> <span class="badge b-'+t.priority.toLowerCase()+'">'+t.priority+'</span> '+
+    (t.status==="Needs Human Review"?'<span class="badge b-review">Needs Human Review</span>':'<span class="badge b-status">'+esc(t.status)+'</span>')+
+    (overdue?' <span class="badge b-overdue">OVERDUE</span>':'')+
+    (t.escalated?' <span class="badge b-overdue">ESCALATED</span>':'')+'</div>'+
+    '<span class="tiny muted">'+ago(t.created)+'</span></div>'+
+    '<div style="font-weight:600;margin-top:5px">'+esc(t.text)+'</div>'+
+    '<div class="meta"><span>👤 '+esc(t.requester)+'</span><span>🏷 '+esc(t.category)+'</span>'+
+    '<span>🧑‍💼 '+esc(t.assignee)+'</span><span>🎯 '+t.confidence+'% confidence</span>'+
+    '<span>⏱ SLA '+SLA[t.priority]+'h · due '+fmtDate(dueOf(t))+(overdue?' (breached)':'')+'</span>'+
+    (t.approval?'<span>✓ approval required</span>':'')+'</div>';
+
+  if(!compact){
+    html+='<div class="row" style="margin-top:10px">';
+    if(isStaff()){
+      html+='<label class="small muted">Status <select data-status-for="'+t.id+'">'+
+        STATUSES.map(function(s){return '<option'+(s===t.status?" selected":"")+'>'+s+'</option>';}).join("")+'</select></label>';
+    } else {
+      html+='<span class="small muted">Status updates come from the '+esc(t.dept)+' team.</span>';
+    }
+    if(overdue && isStaff() && !t.escalated)
+      html+='<button class="btn danger small-btn" data-escalate="'+t.id+'">Escalate to manager</button>';
+    html+='</div>';
+    if(isStaff()){
+      html+='<div class="row" style="margin-top:8px"><span class="small muted">Correct routing (human-in-the-loop):</span>'+
+        '<select data-correct-dept="'+t.id+'" aria-label="Correct department">'+DEPTS.map(function(d){return '<option'+(d===t.dept?" selected":"")+'>'+d+'</option>';}).join("")+'</select>'+
+        '<input type="text" data-correct-cat="'+t.id+'" value="'+esc(t.category)+'" aria-label="Correct category" style="width:170px">'+
+        '<button class="btn secondary small-btn" data-correct-btn="'+t.id+'">Apply correction</button></div>';
+    }
+  }
+  if(fb){
+    html+='<div class="small" style="margin-top:8px">'+ "★".repeat(fb.rating)+"☆".repeat(5-fb.rating)+
+      ' <span class="muted">“'+esc(fb.comment)+'” — '+esc(fb.by)+'</span></div>';
+  } else if(t.status==="Resolved" && t.requester===me().name){
+    var draft=starDraft[t.id]||0;
+    html+='<div style="margin-top:10px"><div class="small" style="font-weight:600">Rate this resolution</div>'+
+      '<div class="stars">'+[1,2,3,4,5].map(function(n){
+        return '<button data-star="'+t.id+':'+n+'" class="'+(n<=draft?"on":"")+'" aria-label="'+n+' stars">★</button>';}).join("")+'</div>'+
+      '<div class="row"><input type="text" data-feedback-text="'+t.id+'" placeholder="Optional comment" style="flex:1;min-width:160px">'+
+      '<button class="btn teal small-btn" data-feedback-btn="'+t.id+'">Submit feedback</button></div></div>';
+  }
+  return html+'</div>';
+}
+
+function renderTickets(){
+  $("ticketScopeNote").textContent=scopeNote();
+  var fd=$("filterDept").value, fs=$("filterStatus").value, fp=$("filterPriority").value,
+      fq=$("filterSearch").value.trim().toLowerCase();
+  var list=tickets.filter(canSeeTicket).filter(function(t){
+    return (!fd||t.dept===fd)&&(!fs||t.status===fs)&&(!fp||t.priority===fp)&&
+      (!fq||(t.id+" "+t.text+" "+t.category).toLowerCase().indexOf(fq)>-1);
+  });
+  $("ticketList").innerHTML = list.length ? list.map(function(t){return ticketCard(t,false);}).join("")
+    : '<div class="locked">No tickets match. '+(currentRole==="employee"?"Submit a request from Home — it will appear here instantly.":"Try clearing the filters.")+'</div>';
+  var mine=tickets.filter(function(t){return t.requester===me().name;}).slice(0,4);
+  $("myTickets").innerHTML = mine.length ? mine.map(function(t){return ticketCard(t,true);}).join("")
+    : '<p class="muted small">No requests yet. Try the smart request box above.</p>';
+}
+
+/* ============================== RENDER: APPROVALS ============================== */
+function renderApprovals(){
+  var canAct=["manager","hr","admin"].indexOf(currentRole)>-1;
+  var sorted=approvals.slice().sort(function(a,b){return (a.status==="Pending"?0:1)-(b.status==="Pending"?0:1);});
+  $("approvalList").innerHTML =
+    (canAct?"":'<div class="notice warn">You are viewing as <b>'+esc(me().title)+'</b>. Only a Department Manager, HR Manager or Super Admin can approve or reject — switch role above to act.</div>')+
+    sorted.map(function(a){
+      var t=ticketById(a.ticketId); if(!t)return "";
+      return '<div class="ticket"><div class="ticket-head"><div><span class="ticket-id">'+a.id+'</span> '+
+        '<span class="badge b-dept">'+esc(t.dept)+'</span> '+
+        '<span class="badge '+(a.status==="Pending"?"b-normal":a.status==="Approved"?"b-ok":"b-overdue")+'">'+a.status+'</span></div>'+
+        '<span class="tiny muted">'+ago(a.created)+'</span></div>'+
+        '<div style="font-weight:600;margin-top:5px">'+esc(t.text)+'</div>'+
+        '<div class="meta"><span>🎫 '+t.id+'</span><span>👤 '+esc(t.requester)+'</span><span>🏷 '+esc(t.category)+'</span><span>🧑‍💼 Approver: '+esc(a.approver)+'</span></div>'+
+        (a.status==="Pending"
+          ? '<div class="row" style="margin-top:10px"><button class="btn teal small-btn" data-approve="'+a.id+'" '+(canAct?"":"disabled")+'>✓ Approve</button>'+
+            '<button class="btn danger small-btn" data-reject="'+a.id+'" '+(canAct?"":"disabled")+'>✕ Reject</button></div>'
+          : '<div class="small muted" style="margin-top:8px">Decision recorded · ticket status: '+esc(t.status)+'</div>')+
+        '</div>';
+    }).join("");
+}
+
+function decideApproval(id, approved){
+  var a=approvals.filter(function(x){return x.id===id;})[0]; if(!a)return;
+  var t=ticketById(a.ticketId);
+  a.status=approved?"Approved":"Rejected";
+  if(t){
+    t.status=approved?"Assigned":"Rejected";
+    if(approved)t.assignee=ASSIGNEES[t.dept];
+    notify(t.id+" was "+(approved?"approved and assigned to "+t.dept:"rejected")+" by "+me().name+".");
+  }
+  logAudit(id+" "+a.status.toLowerCase()+" for "+a.ticketId+" — ticket now "+(t?t.status:""));
+  toast(id+" "+a.status+" · "+a.ticketId+" updated");
+  renderAll();
+}
+
+/* ============================== RENDER: POLICIES ============================== */
+function renderPolicies(){
+  $("policyDocs").innerHTML=POLICIES.map(function(p){
+    return '<div class="card" style="margin:0"><div class="row between"><h3>'+esc(p.name)+'</h3>'+
+      '<span class="badge b-ok">Approved</span></div><p class="small muted">'+esc(p.cat)+' · current version</p>'+
+      '<p class="small">'+esc(p.text)+'</p></div>';
+  }).join("");
+}
+function askPolicy(){
+  var q=$("policyInput").value.trim();
+  if(!q){toast("Type a policy question first.");return;}
+  var ql=q.toLowerCase();
+  var best=null,bestScore=0;
+  POLICIES.forEach(function(p){
+    var score=0;
+    p.keys.forEach(function(k){if(ql.indexOf(k)>-1)score+=k.length>4?2:1;});
+    if(score>bestScore){bestScore=score;best=p;}
+  });
+  if(!best||bestScore===0){
+    $("policyAnswer").innerHTML='<div class="notice warn"><b>No reliable answer found</b> in the approved policy documents. '+
+      'PeopleFlow will not invent a policy. <div class="row" style="margin-top:10px">'+
+      '<button class="btn small-btn" id="policyToHrBtn">Create an HR request instead</button></div></div>';
+    $("policyToHrBtn").onclick=function(){
+      $("askInput").value=q; showView("home"); submitRequest(false);
+    };
+    logAudit("Policy search found no reliable match for: “"+q+"”");
+  } else {
+    $("policyAnswer").innerHTML='<div class="card" style="border-color:var(--teal)"><h2>Answer</h2>'+
+      '<p>'+esc(best.text)+'</p>'+
+      '<p class="small muted">📘 Source: <b>'+esc(best.name)+'</b> (approved, current version) · grounded retrieval, no invented content.</p>'+
+      (best.cat==="HR"&&/leave/i.test(q)
+        ? '<button class="btn teal small-btn" data-goto="home">Apply for leave now</button>' : "")+
+      '</div>';
+    logAudit("Policy question answered from "+best.name);
+  }
+  renderAudit(); bindGoto();
+}
+
+/* ============================== RENDER: ONBOARDING ============================== */
+function renderOnboarding(){
+  $("joinerRoleNote").textContent = (currentRole==="hr"||currentRole==="admin")
+    ? "You can add joiners as "+me().title+"."
+    : "Tip: switch to HR Manager to demo this the way HR would use it — adding still works for the demo.";
+  $("onboardingList").innerHTML=onboarding.map(function(o,oi){
+    var done=o.tasks.filter(function(t){return t.done;}).length;
+    var pct=Math.round(done/o.tasks.length*100);
+    return '<div class="card"><div class="row between"><h2 style="margin:0">'+esc(o.name)+
+      ' <span class="badge b-dept">'+esc(o.dept)+'</span></h2><span class="small muted">Joining '+esc(o.date)+'</span></div>'+
+      '<div class="row" style="margin:10px 0 4px"><div class="progress" style="flex:1"><i style="width:'+pct+'%"></i></div>'+
+      '<b>'+pct+'%</b><span class="small muted">'+done+'/'+o.tasks.length+' tasks complete</span></div>'+
+      o.tasks.map(function(t,ti){
+        return '<div class="task"><input type="checkbox" id="ob-'+oi+'-'+ti+'" data-ob="'+oi+':'+ti+'" '+(t.done?"checked":"")+'>'+
+          '<label for="ob-'+oi+'-'+ti+'" class="'+(t.done?"done":"")+'">'+esc(t.label)+
+          '<div class="tiny muted"><span class="badge b-dept">'+esc(t.ownerDept)+'</span> '+esc(t.owner)+
+          ' · due '+(t.dueOffset<0?Math.abs(t.dueOffset)+"d before joining":t.dueOffset===0?"on joining day":"joining +"+t.dueOffset+"d")+'</div></label></div>';
+      }).join("")+'</div>';
+  }).join("");
+}
+
+/* ============================== RENDER: DSAR ============================== */
+function renderDsar(){
+  var canSeeAll=["hr","hradmin","admin"].indexOf(currentRole)>-1;
+  var mine=dsars.filter(function(d){return canSeeAll||d.requester===me().name;});
+  var html="";
+  if(!canSeeAll && currentRole!=="employee")
+    html+='<div class="notice warn">🔒 DSAR records are restricted to HR / Privacy and Super Admin. As <b>'+esc(me().title)+'</b> you can submit your own request but cannot see other people\'s.</div>';
+  html+= mine.length ? mine.map(function(d){
+    return '<div class="ticket"><div class="ticket-head"><div><span class="ticket-id">'+d.ref+'</span> '+
+      '<span class="badge b-review">'+esc(d.status)+'</span></div><span class="tiny muted">'+ago(d.created)+'</span></div>'+
+      '<div style="font-weight:600;margin-top:5px">'+esc(d.type)+'</div>'+
+      '<div class="meta"><span>👤 '+esc(d.requester)+'</span><span>🪪 Identity: '+esc(d.identity)+'</span>'+
+      '<span>📅 Due '+fmtDate(d.due)+' (configurable deadline)</span><span>🧑‍💼 Data owners: HR, IT, Finance</span></div>'+
+      '<p class="small muted" style="margin-top:8px">Workflow: identity verification → data-owner collection → human review &amp; redaction → secure delivery. Nothing is released automatically.</p></div>';
+  }).join("") : '<div class="locked">No DSAR requests visible for your role yet.</div>';
+  $("dsarList").innerHTML=html;
+}
+
+/* ============================== RENDER: ANALYTICS ============================== */
+function renderAnalytics(){
+  var total=tickets.length,
+      open=tickets.filter(isOpen).length,
+      resolved=tickets.filter(function(t){return t.status==="Resolved"||t.status==="Closed";}).length,
+      overdue=tickets.filter(isOverdue).length,
+      pendingAppr=approvals.filter(function(a){return a.status==="Pending";}).length,
+      review=tickets.filter(function(t){return t.status==="Needs Human Review";}).length;
+  var cards=[[total,"Total requests"],[open,"Open requests"],[resolved,"Resolved"],
+             [pendingAppr,"Pending approvals"],[overdue,"Overdue (SLA breached)"],[review,"Needs human review"]];
+  $("statCards").innerHTML=cards.map(function(c){
+    return '<div class="card stat" style="margin:0"><div class="num">'+c[0]+'</div><div class="lbl">'+c[1]+'</div></div>';
+  }).join("");
+
+  var max=1, counts={};
+  DEPTS.forEach(function(d){counts[d]=tickets.filter(function(t){return t.dept===d;}).length;max=Math.max(max,counts[d]);});
+  $("deptBars").innerHTML=DEPTS.map(function(d){
+    var pend=tickets.filter(function(t){return t.dept===d&&isOpen(t);}).length;
+    return '<div class="bar-row"><span><b>'+d+'</b></span><div class="bar"><i style="width:'+Math.round(counts[d]/max*100)+'%"></i></div>'+
+      '<span>'+counts[d]+'</span></div><div class="tiny muted" style="margin:-4px 0 6px 120px">'+pend+' open</div>';
+  }).join("");
+
+  var resTimes=tickets.filter(function(t){return t.resolved;}).map(function(t){return (t.resolved-t.created)/HOUR;});
+  var avgRes=resTimes.length?(resTimes.reduce(function(a,b){return a+b;},0)/resTimes.length):0;
+  var corrected=tickets.filter(function(t){return t.corrected;}).length;
+  var autoRate=total?Math.round((total-corrected)/total*100):0;
+  var avgRating=feedback.length?(feedback.reduce(function(a,f){return a+f.rating;},0)/feedback.length):0;
+  $("autoStats").innerHTML='<div class="kv">'+
+    '<div><b>Avg resolution time</b>'+avgRes.toFixed(1)+' hours ('+resTimes.length+' resolved)</div>'+
+    '<div><b>Auto-routing rate</b>'+autoRate+'% routed without human correction</div>'+
+    '<div><b>Human corrections</b>'+corrected+'</div>'+
+    '<div><b>Feedback</b>'+(feedback.length?avgRating.toFixed(1)+' ★ average · '+feedback.length+' ratings':'No feedback yet')+'</div></div>'+
+    feedback.slice(0,3).map(function(f){
+      return '<div class="audit-item">'+"★".repeat(f.rating)+"☆".repeat(5-f.rating)+' “'+esc(f.comment)+'” <span class="muted">— '+esc(f.by)+' ('+f.ticketId+')</span></div>';
+    }).join("");
+}
+function renderAudit(){
+  $("auditList").innerHTML=audit.slice(0,25).map(function(a){
+    return '<div class="audit-item"><span class="muted">'+fmtDate(a.time)+' · '+ago(a.time)+'</span> · <b>'+esc(a.actor)+'</b> — '+esc(a.action)+'</div>';
+  }).join("");
+}
+
+/* classifier test — real measured accuracy */
+var TEST_CASES=[
+ ["I need a new laptop for my project","IT"],["I cannot access my company email","IT"],
+ ["Please reset my password, I am locked out","IT"],["I need access to Jira for the sprint","IT"],
+ ["I want to apply for annual leave","HR"],["I need an experience letter","HR"],
+ ["What is the work from home policy?","HR"],["Where is my payslip for this month?","Finance"],
+ ["Travel reimbursement for the client visit","Finance"],["I want to update my bank details","Finance"],
+ ["The office AC is not working","Admin"],["Enroll me in a leadership training course","L&D"]
+];
+function runClassifierTest(){
+  var pass=0;
+  var rows=TEST_CASES.map(function(c){
+    var r=classify(c[0]), ok=r.dept===c[1]; if(ok)pass++;
+    return '<tr><td>'+esc(c[0])+'</td><td>'+c[1]+'</td><td>'+r.dept+' / '+esc(r.category)+'</td>'+
+      '<td>'+r.confidence+'%</td><td>'+(ok?'<span class="badge b-ok">PASS</span>':'<span class="badge b-overdue">FAIL</span>')+'</td></tr>';
+  }).join("");
+  $("testResults").innerHTML='<div class="notice '+(pass===TEST_CASES.length?"good":"warn")+'" style="margin-top:12px">'+
+    '<b>Measured accuracy: '+pass+'/'+TEST_CASES.length+' ('+Math.round(pass/TEST_CASES.length*100)+'%)</b> on labeled synthetic examples, run just now through the live classifier.</div>'+
+    '<div class="tablewrap"><table><tr><th>Request</th><th>Expected</th><th>Classified as</th><th>Confidence</th><th>Result</th></tr>'+rows+'</table></div>';
+  logAudit("Classifier test run: "+pass+"/"+TEST_CASES.length+" correct");
+  renderAudit();
+}
+
+/* ============================== LIFECYCLE MODULES ============================== */
+var DEPARTMENTS=[
+ {name:"HR",head:"Priya Sharma",count:14,resp:"Recruitment, onboarding, leave, grievances, policies"},
+ {name:"IT",head:"Sana Khan",count:22,resp:"Service desk, assets, access provisioning"},
+ {name:"Finance",head:"Vikram Rao",count:11,resp:"Payroll support, reimbursements, settlements"},
+ {name:"Admin",head:"Rohan Das",count:9,resp:"Facilities, ID cards, workspace, travel"},
+ {name:"L&D",head:"Sara Thomas",count:6,resp:"Induction, training, certifications"},
+ {name:"Sales",head:"Kabir Malhotra",count:28,resp:"Pipeline, customer acquisition, retention"},
+ {name:"Support",head:"Anita Desai",count:19,resp:"Customer resolution, feedback, SLAs"},
+ {name:"Operations",head:"Manish Tiwari",count:17,resp:"Business processes, vendor coordination"},
+ {name:"Legal",head:"Farah Sheikh",count:5,resp:"Compliance, contracts, DSAR review"},
+ {name:"Management",head:"CEO Office",count:7,resp:"Strategy, approvals, org analytics"}
+];
+var empSeq=1043;
+var employees=[
+ ["EMP-1042","Giridhar Naik","Engineering","Software Developer","Rahul Mehta","Gurugram","Active"],
+ ["EMP-0087","Rahul Mehta","Engineering","Department Manager","—","Gurugram","Active"],
+ ["EMP-0210","Priya Sharma","HR","HR Manager","—","Gurugram","Active"],
+ ["EMP-0331","Amit Verma","IT","IT Support Engineer","Sana Khan","Gurugram","Active"],
+ ["EMP-0455","Neha Gupta","Finance","Payroll Specialist","Vikram Rao","Delhi","Active"],
+ ["EMP-0512","Ananya Iyer","Product","Product Designer","Rahul Mehta","Remote","Active"],
+ ["EMP-0520","Karan Singh","Operations","Admin Executive","Rohan Das","Gurugram","Active"],
+ ["EMP-0533","Sneha Kulkarni","Sales","Sales Executive","Kabir Malhotra","Mumbai","Active"],
+ ["EMP-0541","Arjun Patil","Engineering","QA Engineer","Rahul Mehta","Remote","Active"],
+ ["EMP-0558","Meera Joshi","Support","Customer Support","Anita Desai","Pune","Active"],
+ ["EMP-0570","Divya Menon","Product","Associate PM","Rahul Mehta","Gurugram","Joining"],
+ ["EMP-0001","System Admin","IT","Super Administrator","—","Gurugram","Active"]
+].map(function(e){return {id:e[0],name:e[1],dept:e[2],role:e[3],manager:e[4],location:e[5],status:e[6]};});
+
+function renderEmployees(){
+  $("deptCards").innerHTML=DEPARTMENTS.map(function(d){
+    return '<div class="card" style="margin:0"><div class="row between"><h3>'+esc(d.name)+'</h3>'+
+      '<span class="badge b-dept">'+d.count+' people</span></div>'+
+      '<p class="small muted">Head: '+esc(d.head)+'<br>'+esc(d.resp)+'</p></div>';
+  }).join("");
+  var sel=$("empDept"), cur=sel.value;
+  sel.innerHTML=DEPARTMENTS.concat([{name:"Engineering"},{name:"Product"}]).map(function(d){
+    return '<option'+(d.name===cur?" selected":"")+'>'+esc(d.name)+'</option>';}).join("");
+  $("empTable").innerHTML='<tr><th>ID</th><th>Name</th><th>Department</th><th>Job role</th><th>Manager</th><th>Location</th><th>Status</th></tr>'+
+    employees.map(function(e){
+      return '<tr><td>'+e.id+'</td><td><b>'+esc(e.name)+'</b></td><td>'+esc(e.dept)+'</td><td>'+esc(e.role)+
+        '</td><td>'+esc(e.manager)+'</td><td>'+esc(e.location)+'</td><td><span class="badge '+
+        (e.status==="Active"?"b-ok":"b-normal")+'">'+e.status+'</span></td></tr>';
+    }).join("");
+}
+
+/* ---- Recruitment ---- */
+var STAGES=["Applied","Screening","Shortlisted","Interview","Selected","Offer","Joining"];
+var vacancies=[
+ {title:"Software Developer",dept:"Engineering",openings:2,status:"Open"},
+ {title:"QA Engineer",dept:"Engineering",openings:1,status:"Open"},
+ {title:"HR Executive",dept:"HR",openings:1,status:"Open"},
+ {title:"Customer Support Associate",dept:"Support",openings:3,status:"Open"}
+];
+var candidates=[
+ {name:"Ravi Kumar",role:"Software Developer",stage:3,match:86,note:"Strong React + Python; interview scheduled"},
+ {name:"Ishita Bose",role:"Software Developer",stage:1,match:78,note:"Screening call pending"},
+ {name:"Mohammed Faiz",role:"QA Engineer",stage:2,match:82,note:"Automation experience matches JD"},
+ {name:"Tanvi Shah",role:"HR Executive",stage:4,match:90,note:"Selected by panel — offer drafting"},
+ {name:"Deepak Yadav",role:"Customer Support Associate",stage:0,match:71,note:"Application received"},
+ {name:"Lakshmi Prasanna",role:"Software Developer",stage:5,match:88,note:"Offer released, awaiting acceptance"},
+ {name:"Nikhil Verma",role:"QA Engineer",stage:6,match:84,note:"Offer accepted — joining next week"}
+];
+function renderRecruitment(){
+  var stats=[[vacancies.length,"Open vacancies"],[candidates.length,"Candidates in pipeline"],
+    [candidates.filter(function(c){return c.stage===3;}).length,"Interviews stage"],
+    [candidates.filter(function(c){return c.stage>=5;}).length,"Offers / joining"]];
+  $("recruitStats").innerHTML=stats.map(function(s){
+    return '<div class="card stat" style="margin:0"><div class="num">'+s[0]+'</div><div class="lbl">'+s[1]+'</div></div>';
+  }).join("");
+  $("vacancyList").innerHTML=vacancies.map(function(v){
+    var n=candidates.filter(function(c){return c.role===v.title;}).length;
+    return '<div class="audit-item"><b>'+esc(v.title)+'</b> · '+esc(v.dept)+' · '+v.openings+
+      ' opening(s) · '+n+' candidate(s) · <span class="badge b-ok">'+v.status+'</span></div>';
+  }).join("");
+  $("candidateList").innerHTML=candidates.map(function(c,i){
+    var last=c.stage>=STAGES.length-1;
+    return '<div class="ticket"><div class="ticket-head"><div><b>'+esc(c.name)+'</b> '+
+      '<span class="badge b-dept">'+esc(c.role)+'</span> <span class="badge b-status">'+STAGES[c.stage]+'</span></div>'+
+      '<span class="tiny muted">AI skill-match summary: '+c.match+'% (assist only)</span></div>'+
+      '<div class="steps">'+STAGES.map(function(s,si){
+        return '<span class="step'+(si<=c.stage?" done":"")+'">'+s+'</span>';}).join('<span class="arrow">→</span>')+'</div>'+
+      '<p class="small muted" style="margin-top:8px">'+esc(c.note)+'</p>'+
+      '<div class="row">'+(last
+        ? '<button class="btn teal small-btn" data-convert="'+i+'">Convert to employee + start onboarding</button>'
+        : '<button class="btn small-btn" data-advance="'+i+'">Move to '+STAGES[c.stage+1]+' →</button>')+
+      '<span class="tiny muted">Human recruiter decision — AI never auto-rejects.</span></div></div>';
+  }).join("");
+}
+
+/* ---- Attendance (mock) ---- */
+var attendance=[
+ {name:"Giridhar Naik",dept:"Engineering",in:null,out:null,status:"Not checked in"},
+ {name:"Ananya Iyer",dept:"Product",in:"09:12",out:null,status:"Present"},
+ {name:"Arjun Patil",dept:"Engineering",in:"09:31",out:null,status:"Present (late)"},
+ {name:"Meera Joshi",dept:"Support",in:"08:58",out:null,status:"Present"},
+ {name:"Karan Singh",dept:"Operations",in:null,out:null,status:"On leave"}
+];
+function renderAttendance(){
+  var mine=attendance[0];
+  $("myAttendance").innerHTML="Status: <b>"+esc(mine.status)+"</b>"+
+    (mine.in?" · checked in "+mine.in:"")+(mine.out?" · checked out "+mine.out:"");
+  $("checkInBtn").disabled=!!mine.in;
+  $("checkOutBtn").disabled=!mine.in||!!mine.out;
+  $("attendanceTable").innerHTML='<tr><th>Employee</th><th>Department</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr>'+
+    attendance.map(function(a){
+      return '<tr><td><b>'+esc(a.name)+'</b></td><td>'+esc(a.dept)+'</td><td>'+(a.in||"—")+
+        '</td><td>'+(a.out||"—")+'</td><td>'+esc(a.status)+'</td></tr>';
+    }).join("");
+}
+function timeNow(){return new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:false});}
+
+/* ---- Grievances (confidential) ---- */
+var grievanceSeq=14;
+var grievances=[
+ {ref:"GRV-2026-013",cat:"Workload / wellbeing",text:"(Confidential — details restricted to HR reviewers)",by:"Restricted",status:"Under Review",created:now-2*DAY}
+];
+function renderGrievances(){
+  var canSee=["hr","hradmin","admin"].indexOf(currentRole)>-1;
+  if(!canSee){
+    var own=grievances.filter(function(g){return g.by===me().name;});
+    $("grievanceList").innerHTML='<div class="locked">🔒 The grievance case list is restricted to HR and Super Admin. '+
+      'As <b>'+esc(me().title)+'</b> you cannot see other employees\' cases.</div>'+
+      (own.length?'<div class="card" style="margin-top:14px"><h2>Your submitted cases (status only)</h2>'+
+        own.map(function(g){return '<div class="audit-item"><b>'+g.ref+'</b> · '+esc(g.cat)+' · <span class="badge b-status">'+esc(g.status)+'</span> · '+ago(g.created)+'</div>';}).join("")+'</div>':"");
+    return;
+  }
+  $("grievanceList").innerHTML='<div class="card"><h2>Case list — HR / Super Admin only</h2>'+
+    grievances.map(function(g,i){
+      return '<div class="ticket"><div class="ticket-head"><div><span class="ticket-id">'+g.ref+'</span> '+
+        '<span class="badge b-review">'+esc(g.status)+'</span></div><span class="tiny muted">'+ago(g.created)+'</span></div>'+
+        '<div style="font-weight:600;margin-top:5px">'+esc(g.cat)+'</div>'+
+        '<p class="small muted">'+esc(g.text)+'</p>'+
+        '<div class="row"><span class="small muted">Submitted by: '+esc(g.by)+' · Reviewer: Priya Sharma (HR)</span>'+
+        '<label class="small muted">Status <select data-grievance-status="'+i+'">'+
+        ["Submitted","Under Review","Follow-up Scheduled","Resolved"].map(function(s){
+          return '<option'+(s===g.status?" selected":"")+'>'+s+'</option>';}).join("")+'</select></label></div></div>';
+    }).join("")+'</div>';
+}
+
+/* ---- IT Assets ---- */
+var assets=[
+ {id:"AST-LT-221",type:"Laptop",model:"ThinkPad T14",assigned:"Giridhar Naik",dept:"Engineering",condition:"Good",status:"Assigned",since:"Jan 2026"},
+ {id:"AST-LT-198",type:"Laptop",model:"MacBook Air M2",assigned:"Ananya Iyer",dept:"Product",condition:"Good",status:"Assigned",since:"Nov 2025"},
+ {id:"AST-MN-077",type:"Monitor",model:"Dell 24-inch",assigned:"—",dept:"IT Store",condition:"Good",status:"Available",since:"—"},
+ {id:"AST-LT-240",type:"Laptop",model:"HP EliteBook",assigned:"—",dept:"IT Store",condition:"New",status:"Available",since:"—"},
+ {id:"AST-KB-112",type:"Keyboard + Mouse",model:"Logitech MK470",assigned:"Arjun Patil",dept:"Engineering",condition:"Fair",status:"Assigned",since:"Aug 2025"},
+ {id:"AST-MB-031",type:"Mobile device",model:"Galaxy A55",assigned:"Sneha Kulkarni",dept:"Sales",condition:"Good",status:"Assigned",since:"Oct 2025"}
+];
+function renderAssets(){
+  $("assetTable").innerHTML='<tr><th>Asset ID</th><th>Type</th><th>Model</th><th>Assigned to</th><th>Condition</th><th>Status</th><th>Action</th></tr>'+
+    assets.map(function(a,i){
+      return '<tr><td><b>'+a.id+'</b></td><td>'+esc(a.type)+'</td><td>'+esc(a.model)+'</td><td>'+
+        esc(a.assigned)+(a.assigned!=="—"?' <span class="muted">('+esc(a.dept)+', since '+a.since+')</span>':"")+
+        '</td><td>'+esc(a.condition)+'</td><td><span class="badge '+(a.status==="Available"?"b-ok":"b-status")+'">'+a.status+'</span></td>'+
+        '<td>'+(a.status==="Available"
+          ? '<button class="btn teal small-btn" data-asset-assign="'+i+'">Assign to me</button>'
+          : '<button class="btn secondary small-btn" data-asset-return="'+i+'">Return to IT</button>')+'</td></tr>';
+    }).join("");
+}
+
+/* ---- Learning ---- */
+var courses=[
+ {name:"Code of Conduct & Policy Acknowledgement",assignee:"Giridhar Naik",progress:100,mandatory:true,due:"Completed"},
+ {name:"Information Security Basics",assignee:"Giridhar Naik",progress:60,mandatory:true,due:"Due in 5 days"},
+ {name:"Advanced Excel for Operations",assignee:"Giridhar Naik",progress:25,mandatory:false,due:"Due in 3 weeks"},
+ {name:"Data Privacy & DSAR Awareness",assignee:"Giridhar Naik",progress:0,mandatory:true,due:"Due in 10 days"}
+];
+function renderLearning(){
+  var mine=courses.filter(function(c){return c.assignee===me().name;});
+  var done=mine.filter(function(c){return c.progress>=100;}).length;
+  var pct=mine.length?Math.round(mine.reduce(function(a,c){return a+c.progress;},0)/mine.length):0;
+  $("learningStats").innerHTML=[[mine.length,"Courses assigned to you"],[done,"Completed"],[pct+"%","Overall progress"]]
+    .map(function(s){return '<div class="card stat" style="margin:0"><div class="num">'+s[0]+'</div><div class="lbl">'+s[1]+'</div></div>';}).join("");
+  $("courseList").innerHTML=mine.length?mine.map(function(c){
+    var i=courses.indexOf(c);
+    return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div class="row between"><b>'+esc(c.name)+'</b>'+
+      '<span class="small muted">'+(c.mandatory?"Mandatory · ":"")+esc(c.due)+'</span></div>'+
+      '<div class="row" style="margin-top:6px"><div class="progress" style="flex:1"><i style="width:'+c.progress+'%"></i></div><b>'+c.progress+'%</b>'+
+      (c.progress>=100?'<span class="badge b-ok">Completed</span>'
+        :'<button class="btn teal small-btn" data-course-done="'+i+'">Mark complete</button>')+'</div></div>';
+  }).join(""):'<p class="muted small">No courses assigned to '+esc(me().name)+' yet.</p>';
+  var canAssign=["hr","hradmin","admin"].indexOf(currentRole)>-1;
+  $("assignTrainingBtn").disabled=!canAssign;
+  $("assignTrainingNote").textContent=canAssign
+    ? "You can assign training as "+me().title+" (L&D function)."
+    : "Switch to HR Manager or Super Admin to assign training (L&D function).";
+}
+
+/* ---- Performance ---- */
+var KPI_TEMPLATES={
+ "Software Developer":["Goal completion","Code quality (reviews, defects)","Reliability & delivery quality","Collaboration"],
+ "QA Engineer":["Test coverage","Defect detection quality","Testing quality & regression","Documentation"],
+ "IT Support Engineer":["Ticket resolution","Resolution quality","Employee feedback","SLA adherence"],
+ "HR Recruiter":["Recruitment process completion","Interview coordination","Candidate experience","Hiring quality"],
+ "Payroll Specialist":["Processing accuracy","Timely completion","Correction rate","Compliance with procedures"],
+ "Sales Executive":["Agreed sales targets","Conversion","Customer retention","Sales process quality"],
+ "Customer Support":["Resolution quality","Customer feedback","Response time","Issue resolution"]
+};
+var goals=[
+ {text:"Ship PeopleFlow request-routing MVP",progress:80},
+ {text:"Reduce repeated HR queries via policy search",progress:55},
+ {text:"Complete Information Security training",progress:60}
+];
+var reviews=[
+ {employee:"Giridhar Naik",rating:"Meets expectations",by:"Rahul Mehta (Manager)",
+  text:"Strong ownership of automation work. Development action: deepen system-design practice; training recommended: Leadership Essentials.",time:now-6*DAY}
+];
+function renderPerformance(){
+  var sel=$("kpiRole"), cur=sel.value||"Software Developer";
+  sel.innerHTML=Object.keys(KPI_TEMPLATES).map(function(r){
+    return '<option'+(r===cur?" selected":"")+'>'+r+'</option>';}).join("");
+  $("kpiList").innerHTML='<div class="steps">'+KPI_TEMPLATES[cur].map(function(k){
+    return '<span class="step done">'+esc(k)+'</span>';}).join("")+'</div>'+
+    '<p class="tiny muted" style="margin-top:8px">Template for <b>'+esc(cur)+'</b> only — other roles use different KPIs. Workload and task complexity are considered; employees add context via self-assessment.</p>';
+  $("goalList").innerHTML=goals.map(function(g){
+    return '<div style="margin:10px 0"><div class="row between"><span>'+esc(g.text)+'</span><b>'+g.progress+'%</b></div>'+
+      '<div class="progress" style="margin-top:4px"><i style="width:'+g.progress+'%"></i></div></div>';
+  }).join("");
+  var canReview=["manager","hr","admin"].indexOf(currentRole)>-1;
+  $("saveReviewBtn").disabled=!canReview;
+  $("reviewNote").textContent=canReview?"Saving as "+me().name+" ("+me().title+"). Records stay private."
+    :"Switch to Department Manager to save a review. Records stay private.";
+  $("reviewList").innerHTML=reviews.map(function(r){
+    return '<div class="ticket"><div class="ticket-head"><div><b>'+esc(r.employee)+'</b> '+
+      '<span class="badge b-dept">'+esc(r.rating)+'</span></div><span class="tiny muted">'+ago(r.time)+'</span></div>'+
+      '<p class="small" style="margin-top:6px">'+esc(r.text)+'</p>'+
+      '<p class="tiny muted">By '+esc(r.by)+' · private record</p></div>';
+  }).join("");
+}
+
+/* ---- Announcements ---- */
+var announcements=[
+ {scope:"Company-wide",title:"Holiday calendar 2027 published",body:"The approved holiday list is available in Policies. Plan leave early for long weekends.",by:"Priya Sharma (HR)",time:now-1*DAY},
+ {scope:"IT",title:"VPN maintenance Sunday 2–4 AM",body:"Brief connectivity interruptions expected. Raise an IT ticket if issues persist after 4 AM.",by:"Sana Khan (IT)",time:now-2*DAY},
+ {scope:"L&D",title:"Data Privacy & DSAR Awareness training assigned",body:"Mandatory for all employees — complete within 10 days from the Learning tab.",by:"Sara Thomas (L&D)",time:now-3*DAY}
+];
+function renderAnnouncements(){
+  var canPost=["hr","hradmin","admin"].indexOf(currentRole)>-1;
+  $("postAnnBtn").disabled=!canPost;
+  $("annNote").textContent=canPost?"Posting as "+me().name+" ("+me().title+")."
+    :"Only HR / Super Admin can post — switch role above to demo.";
+  $("annList").innerHTML=announcements.map(function(a){
+    return '<div class="card"><div class="row between"><h3 style="margin:0">📣 '+esc(a.title)+'</h3>'+
+      '<span class="badge b-dept">'+esc(a.scope)+'</span></div>'+
+      '<p class="small" style="margin-top:6px">'+esc(a.body)+'</p>'+
+      '<p class="tiny muted">'+esc(a.by)+' · '+ago(a.time)+'</p></div>';
+  }).join("");
+}
+
+/* ---- Offboarding ---- */
+function makeExitTasks(){
+  return [
+    ["Knowledge transfer & handover document","Manager","Rahul Mehta"],
+    ["Return laptop, ID card & accessories","IT / Admin","Amit Verma / Rohan Das"],
+    ["Access revocation task (authorized IT action only)","IT","Amit Verma"],
+    ["Admin clearance (workspace, transport, dues)","Admin","Rohan Das"],
+    ["Finance final settlement workflow (authorized action)","Finance","Neha Gupta"],
+    ["Exit interview with HR","HR","Priya Sharma"],
+    ["Relieving & experience letter generation","HR","Priya Sharma"]
+  ].map(function(d){return {label:d[0],ownerDept:d[1],owner:d[2],done:false};});
+}
+var exits=[{name:"Suresh Pillai",date:new Date(now+12*DAY).toISOString().slice(0,10),
+  tasks:makeExitTasks().map(function(t,i){t.done=i<2;return t;})}];
+function renderOffboarding(){
+  $("exitList").innerHTML=exits.map(function(o,oi){
+    var done=o.tasks.filter(function(t){return t.done;}).length;
+    var pct=Math.round(done/o.tasks.length*100);
+    return '<div class="card"><div class="row between"><h2 style="margin:0">'+esc(o.name)+
+      ' <span class="badge b-normal">Notice period</span></h2><span class="small muted">Last working day '+esc(o.date)+'</span></div>'+
+      '<div class="row" style="margin:10px 0 4px"><div class="progress" style="flex:1"><i style="width:'+pct+'%"></i></div>'+
+      '<b>'+pct+'%</b><span class="small muted">'+done+'/'+o.tasks.length+' exit tasks complete</span></div>'+
+      o.tasks.map(function(t,ti){
+        return '<div class="task"><input type="checkbox" id="exit-'+oi+'-'+ti+'" data-exit="'+oi+':'+ti+'" '+(t.done?"checked":"")+'>'+
+          '<label for="exit-'+oi+'-'+ti+'" class="'+(t.done?"done":"")+'">'+esc(t.label)+
+          '<div class="tiny muted"><span class="badge b-dept">'+esc(t.ownerDept)+'</span> '+esc(t.owner)+'</div></label></div>';
+      }).join("")+'</div>';
+  }).join("");
+}
+
+function renderLifecycle(){
+  renderEmployees(); renderRecruitment(); renderAttendance(); renderGrievances();
+  renderAssets(); renderLearning(); renderPerformance(); renderAnnouncements(); renderOffboarding();
+}
+
+/* ============================== RENDER: RULES / INTEGRATIONS / MISC ============================== */
+function renderRules(){
+  $("rulesList").innerHTML=Object.keys(rules).map(function(k){
+    var r=rules[k];
+    return '<div class="rule"><input type="checkbox" id="rule-'+k+'" data-rule="'+k+'" '+(r.on?"checked":"")+'>'+
+      '<label for="rule-'+k+'"><b>'+esc(r.label)+'</b><div class="small muted">'+esc(r.desc)+'</div></label>'+
+      '<span class="badge '+(r.on?"b-ok":"b-status")+'">'+(r.on?"ON":"OFF")+'</span></div>';
+  }).join("");
+}
+function renderIntegrations(){
+  $("integrationCards").innerHTML=INTEGRATIONS.map(function(g,i){
+    return '<div class="card" style="margin:0"><div class="row between"><h3>'+esc(g.name)+'</h3>'+
+      '<span class="badge b-mock">MOCK</span></div><p class="small muted">'+esc(g.desc)+'</p>'+
+      '<div class="row between"><span class="small" id="int-status-'+i+'">'+esc(g.status)+'</span>'+
+      '<button class="btn secondary small-btn" data-integration="'+i+'">Test mock adapter</button></div>'+
+      '<p class="tiny muted" style="margin-top:6px">Connect via API/MCP only with authorization — never claim a live integration without testing.</p></div>';
+  }).join("");
+  var u=me();
+  $("profileCard").innerHTML=
+    '<div><b>Name</b>'+esc(u.name)+'</div><div><b>Employee ID</b>'+u.id+'</div>'+
+    '<div><b>Role</b>'+esc(u.title)+'</div><div><b>Department</b>'+esc(u.dept)+'</div>'+
+    '<div><b>Reporting manager</b>'+esc(u.manager)+'</div><div><b>Employment status</b>Active (synthetic demo record)</div>';
+}
+function renderPayroll(){
+  var box=$("payrollBox");
+  if(currentRole==="it"||currentRole==="manager"||currentRole==="adminstaff"){
+    box.innerHTML='<div class="locked">🔒 Payroll is restricted. As '+esc(me().title)+' you cannot view salary or payslip information — not even in the demo.</div>';
+    return;
+  }
+  box.innerHTML='<div class="kv"><div><b>Next salary credit</b>Last working day of the month</div>'+
+    '<div><b>Payroll calendar</b>Monthly · Finance / Payroll SOP</div></div>'+
+    '<div class="row"><button class="btn secondary small-btn" id="payslipBtn">View dummy payslip (synthetic)</button>'+
+    '<button class="btn secondary small-btn" id="docRequestBtn">Request experience letter</button></div>'+
+    '<div id="payslipOut" style="margin-top:10px"></div>';
+  $("payslipBtn").onclick=function(){
+    $("payslipOut").innerHTML='<div class="notice info"><b>Dummy payslip — synthetic demo data only</b>'+
+      '<div class="kv" style="margin-bottom:0"><div><b>Employee</b>'+esc(me().name)+' ('+me().id+')</div>'+
+      '<div><b>Gross pay</b>₹85,000</div><div><b>Deductions</b>₹9,400</div><div><b>Net pay</b>₹75,600</div></div>'+
+      '<span class="tiny">Visible only to you and authorized Finance staff. Production: read-only view from the payroll system — PeopleFlow never calculates salaries.</span></div>';
+    logAudit("Viewed own dummy payslip (synthetic)"); renderAudit();
+  };
+  $("docRequestBtn").onclick=function(){
+    var text="I need an experience letter";
+    var t=createTicket(text,classify(text));
+    toast("Ticket "+t.id+" created → HR (Document Request)");
+    renderAll();
+  };
+}
+function renderNotifications(){
+  var unread=notifications.filter(function(n){return !n.read;}).length;
+  $("bellCount").textContent=unread?"("+unread+")":"";
+  $("notifList").innerHTML=notifications.length?notifications.slice(0,12).map(function(n){
+    return '<div class="notif-item">'+(n.read?"":"🔵 ")+esc(n.text)+' <span class="muted tiny">· '+ago(n.time)+'</span></div>';
+  }).join(""):'<p class="muted small">No notifications.</p>';
+}
+function renderBadges(){
+  var openMine=tickets.filter(function(t){return canSeeTicket(t)&&isOpen(t);}).length;
+  var pend=approvals.filter(function(a){return a.status==="Pending";}).length;
+  $("badgeTickets").hidden=!openMine; $("badgeTickets").textContent=openMine;
+  $("badgeApprovals").hidden=!pend; $("badgeApprovals").textContent=pend;
+}
+function renderRole(){
+  var u=me();
+  $("avatar").textContent=u.initials;
+  $("userName").textContent=u.name;
+  $("userMeta").textContent=u.title+" · "+u.dept+" · "+u.id;
+  $("leaveBalance").textContent=leaveBalance;
+}
+function renderAll(){
+  renderRole(); renderTickets(); renderApprovals(); renderOnboarding();
+  renderDsar(); renderAnalytics(); renderAudit(); renderRules();
+  renderIntegrations(); renderPayroll(); renderNotifications(); renderBadges();
+  renderLifecycle();
+}
+
+/* ============================== NAVIGATION ============================== */
+function showView(name){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+name);});
+  document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===name);});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function bindGoto(){
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.onclick=function(){showView(b.dataset.goto);};
+  });
+}
+
+/* ============================== WIRING ============================== */
+var EXAMPLES=["I need a new laptop for my new project","I cannot access my company email",
+  "How many leaves do I have?","I need access to GitHub",
+  "What is my training status?","I want to report a workplace issue",
+  "I am joining next Monday, what do I need to complete?",
+  "Urgent: I am blocked, VPN is down and I cannot work"];
+$("exampleChips").innerHTML=EXAMPLES.map(function(e){
+  return '<button class="chip" data-example="'+esc(e)+'">'+esc(e)+'</button>';}).join("");
+var POLICY_QS=["How many annual leaves can I take?","When is salary credited?",
+  "How many days can I work from home?","How fast are reimbursements paid?",
+  "How long does laptop issue take?","What is the notice period?"];
+$("policyChips").innerHTML=POLICY_QS.map(function(e){
+  return '<button class="chip" data-policy-q="'+esc(e)+'">'+esc(e)+'</button>';}).join("");
+
+$("filterStatus").innerHTML='<option value="">All statuses</option>'+
+  STATUSES.map(function(s){return "<option>"+s+"</option>";}).join("");
+$("leaveFrom").value=new Date(Date.now()+7*DAY).toISOString().slice(0,10);
+$("joinerDate").value=new Date(Date.now()+7*DAY).toISOString().slice(0,10);
+
+document.querySelectorAll(".nav-btn").forEach(function(b){
+  b.addEventListener("click",function(){showView(b.dataset.view);});
+});
+bindGoto();
+$("roleSelect").addEventListener("change",function(){
+  currentRole=this.value;
+  logAudit("Switched role view to "+me().title);
+  toast("Now viewing as "+me().name+" ("+me().title+")");
+  renderAll();
+});
+$("bellBtn").addEventListener("click",function(){$("notifPanel").classList.toggle("open");});
+$("markReadBtn").addEventListener("click",function(){
+  notifications.forEach(function(n){n.read=true;}); renderNotifications();
+});
+$("submitRequestBtn").addEventListener("click",function(){submitRequest(false);});
+$("askInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))submitRequest(false);
+});
+$("askPolicyBtn").addEventListener("click",askPolicy);
+$("runTestBtn").addEventListener("click",runClassifierTest);
+
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-example],[data-policy-q],[data-quick],[data-approve],[data-reject],[data-escalate],[data-correct-btn],[data-star],[data-feedback-btn],[data-integration],[data-advance],[data-convert],[data-asset-assign],[data-asset-return],[data-course-done]");
+  if(!el)return;
+  if(el.dataset.example){$("askInput").value=el.dataset.example;$("askInput").focus();}
+  else if(el.dataset.policyQ){$("policyInput").value=el.dataset.policyQ;askPolicy();}
+  else if(el.dataset.quick){
+    var q=el.dataset.quick;
+    if(q==="policies"){showView("policies");}
+    else if(q==="leave"){$("leaveDays").focus();$("leaveDays").scrollIntoView({behavior:"smooth",block:"center"});}
+    else{
+      $("askInput").value={payslip:"I need my payslip for this month",
+        it:"I cannot access my company email",
+        document:"I need an experience letter",
+        software:"I need software access to the design tool"}[q];
+      $("askInput").focus();window.scrollTo({top:0,behavior:"smooth"});
+    }
+  }
+  else if(el.dataset.approve)decideApproval(el.dataset.approve,true);
+  else if(el.dataset.reject)decideApproval(el.dataset.reject,false);
+  else if(el.dataset.escalate){
+    var t=ticketById(el.dataset.escalate);
+    if(t){t.escalated=true;t.assignee="Rahul Mehta (Manager) — escalated";
+      notify(t.id+" breached its SLA and was escalated to the department manager.");
+      logAudit(t.id+" escalated to manager (SLA breached)");
+      toast(t.id+" escalated to manager");renderAll();}
+  }
+  else if(el.dataset.correctBtn){
+    var id=el.dataset.correctBtn, tk=ticketById(id);
+    var nd=document.querySelector('[data-correct-dept="'+id+'"]').value;
+    var nc=document.querySelector('[data-correct-cat="'+id+'"]').value.trim()||tk.category;
+    if(nd===tk.dept&&nc===tk.category){toast("No change — routing already "+nd+" / "+nc);return;}
+    logAudit(id+" routing corrected: "+tk.dept+"/"+tk.category+" → "+nd+"/"+nc+" (human-in-the-loop)");
+    tk.dept=nd;tk.category=nc;tk.corrected=true;tk.assignee=ASSIGNEES[nd];
+    if(tk.status==="Needs Human Review")tk.status=tk.approval?"Pending Approval":"Assigned";
+    notify(id+" was re-routed to "+nd+" ("+nc+") after human review.");
+    toast(id+" corrected → "+nd+" / "+nc);renderAll();
+  }
+  else if(el.dataset.star){
+    var parts=el.dataset.star.split(":");starDraft[parts[0]]=+parts[1];renderTickets();
+  }
+  else if(el.dataset.feedbackBtn){
+    var fid=el.dataset.feedbackBtn, rating=starDraft[fid];
+    if(!rating){toast("Pick a star rating first.");return;}
+    var comment=document.querySelector('[data-feedback-text="'+fid+'"]').value.trim()||"No comment";
+    feedback.unshift({ticketId:fid,rating:rating,comment:comment,by:me().name});
+    logAudit("Feedback submitted for "+fid+": "+rating+" stars");
+    toast("Thanks — feedback recorded for "+fid);renderAll();
+  }
+  else if(el.dataset.advance!==undefined){
+    var c=candidates[+el.dataset.advance];
+    c.stage=Math.min(c.stage+1,STAGES.length-1);
+    c.note="Moved to "+STAGES[c.stage]+" by "+me().name+" (human decision).";
+    logAudit("Candidate "+c.name+" ("+c.role+") moved to "+STAGES[c.stage]);
+    notify("Recruitment: "+c.name+" is now at "+STAGES[c.stage]+" stage.");
+    toast(c.name+" → "+STAGES[c.stage]);renderAll();
+  }
+  else if(el.dataset.convert!==undefined){
+    var cv=candidates[+el.dataset.convert];
+    var emp={id:"EMP-"+(empSeq++),name:cv.name,dept:"Engineering",role:cv.role,
+      manager:"Rahul Mehta",location:"Gurugram",status:"Joining"};
+    employees.unshift(emp);
+    onboarding.unshift({name:cv.name,dept:"Engineering",
+      date:new Date(Date.now()+7*DAY).toISOString().slice(0,10),tasks:makeOnboardingTasks(0)});
+    candidates.splice(+el.dataset.convert,1);
+    logAudit("Candidate "+cv.name+" converted to employee "+emp.id+"; onboarding auto-generated");
+    notify(cv.name+" joined as "+emp.id+" — onboarding tasks created.");
+    toast(cv.name+" is now "+emp.id+" · onboarding started");renderAll();
+  }
+  else if(el.dataset.assetAssign!==undefined){
+    var a=assets[+el.dataset.assetAssign];
+    a.assigned=me().name;a.dept=me().dept;a.status="Assigned";a.since="Today";
+    logAudit("Asset "+a.id+" ("+a.type+") assigned to "+me().name);
+    toast(a.id+" assigned to you");renderAll();
+  }
+  else if(el.dataset.assetReturn!==undefined){
+    var ar=assets[+el.dataset.assetReturn];
+    logAudit("Asset "+ar.id+" ("+ar.type+") returned by "+ar.assigned+" to IT store");
+    ar.assigned="—";ar.dept="IT Store";ar.status="Available";ar.since="—";
+    toast(ar.id+" returned to IT");renderAll();
+  }
+  else if(el.dataset.courseDone!==undefined){
+    var co=courses[+el.dataset.courseDone];
+    co.progress=100;co.due="Completed";
+    logAudit("Training completed: "+co.name+" ("+co.assignee+")");
+    notify("Training completed: "+co.name);
+    toast("Completed: "+co.name);renderAll();
+  }
+  else if(el.dataset.integration!==undefined){
+    var i=+el.dataset.integration;
+    $("int-status-"+i).textContent="Mock adapter responded (simulated) ✓ — no real system was contacted";
+    logAudit("Tested mock adapter: "+INTEGRATIONS[i].name);
+    renderAudit();toast(INTEGRATIONS[i].name+": mock adapter OK (simulated)");
+  }
+});
+
+document.addEventListener("change",function(e){
+  var el=e.target;
+  if(el.dataset&&el.dataset.statusFor){
+    var t=ticketById(el.dataset.statusFor);
+    if(t){var old=t.status;t.status=el.value;
+      if(el.value==="Resolved")t.resolved=Date.now();
+      notify(t.id+" status changed: "+old+" → "+el.value+".");
+      logAudit(t.id+" status "+old+" → "+el.value);
+      toast(t.id+" → "+el.value);renderAll();}
+  }
+  if(el.dataset&&el.dataset.rule){
+    var r=rules[el.dataset.rule];r.on=el.checked;
+    logAudit("Rule "+(r.on?"enabled":"disabled")+": "+r.label);
+    toast("Rule "+(r.on?"ON":"OFF")+": "+r.label);renderRules();renderAudit();
+  }
+  if(el.dataset&&el.dataset.exit){
+    var ep=el.dataset.exit.split(":"), eo=exits[+ep[0]], et=eo.tasks[+ep[1]];
+    et.done=el.checked;
+    logAudit("Exit task "+(et.done?"completed":"reopened")+" for "+eo.name+": "+et.label);
+    renderOffboarding();renderAudit();
+  }
+  if(el.dataset&&el.dataset.grievanceStatus!==undefined){
+    var g=grievances[+el.dataset.grievanceStatus];
+    g.status=el.value;
+    logAudit("Grievance "+g.ref+" status → "+g.status+" (restricted record)");
+    toast(g.ref+" → "+g.status);renderGrievances();renderAudit();
+  }
+  if(el.id==="kpiRole")renderPerformance();
+  if(el.dataset&&el.dataset.ob){
+    var p=el.dataset.ob.split(":"), o=onboarding[+p[0]], task=o.tasks[+p[1]];
+    task.done=el.checked;
+    logAudit("Onboarding task "+(task.done?"completed":"reopened")+" for "+o.name+": "+task.label);
+    renderOnboarding();renderAudit();
+  }
+});
+["filterDept","filterStatus","filterPriority"].forEach(function(id){
+  $(id).addEventListener("change",renderTickets);
+});
+$("filterSearch").addEventListener("input",renderTickets);
+
+$("applyLeaveBtn").addEventListener("click",function(){
+  var days=parseInt($("leaveDays").value,10), from=$("leaveFrom").value;
+  if(!days||days<1){$("leaveMsg").innerHTML='<div class="notice warn" style="margin-top:10px">Enter at least 1 day.</div>';return;}
+  if(rules.leaveValidation.on&&days>leaveBalance){
+    $("leaveMsg").innerHTML='<div class="notice warn" style="margin-top:10px"><b>Rule check failed:</b> you requested '+days+
+      ' days but your annual leave balance is '+leaveBalance+' days (Leave Policy v3.2: 18 annual days/year). Reduce the request or talk to HR.</div>';
+    logAudit("Leave request blocked by balance validation ("+days+" > "+leaveBalance+")");
+    renderAudit();return;
+  }
+  var text="Apply for "+days+" day"+(days>1?"s":"")+" annual leave from "+(from||"next week");
+  var t=createTicket(text,classify("apply for annual leave"));
+  $("leaveMsg").innerHTML='<div class="notice good" style="margin-top:10px">✅ '+t.id+' created — routed to HR, '+
+    (t.approval?"manager approval requested.":"no approval needed (rule off).")+' Track it in Tickets.</div>';
+  toast("Leave request "+t.id+" submitted");renderAll();
+});
+
+$("addJoinerBtn").addEventListener("click",function(){
+  var name=$("joinerName").value.trim();
+  if(!name){toast("Enter the new joiner's name.");$("joinerName").focus();return;}
+  onboarding.unshift({name:name,dept:$("joinerDept").value,
+    date:$("joinerDate").value||new Date(Date.now()+7*DAY).toISOString().slice(0,10),
+    tasks:makeOnboardingTasks(0)});
+  $("joinerName").value="";
+  notify("Onboarding started for "+name+" — 9 tasks auto-assigned to HR, IT, Admin, L&D and Manager.");
+  logAudit("Onboarding created for "+name+" ("+$("joinerDept").value+") — 9 tasks auto-generated");
+  toast("Onboarding for "+name+": 9 tasks auto-created");
+  renderAll();
+});
+
+$("submitDsarBtn").addEventListener("click",function(){
+  var type=$("dsarType").value, detail=$("dsarDetail").value.trim();
+  var ref="DSAR-2026-"+String(dsarSeq++).padStart(3,"0");
+  dsars.unshift({ref:ref,type:type+(detail?" — "+detail:""),requester:me().name,
+    identity:"Verification Pending",status:"Human Review Required",
+    created:Date.now(),due:Date.now()+30*DAY});
+  $("dsarDetail").value="";
+  notify(ref+" registered. Identity verification started; a human reviewer will handle it.");
+  logAudit(ref+" submitted ("+type+") — identity verification pending, human review required, no automatic release");
+  toast(ref+" registered — human review required");
+  renderAll();
+});
+
+/* ---- Lifecycle module actions ---- */
+$("exitDate").value=new Date(Date.now()+30*DAY).toISOString().slice(0,10);
+$("addEmployeeBtn").addEventListener("click",function(){
+  var name=$("empName").value.trim(), role=$("empRole").value.trim()||"Employee",
+      dept=$("empDept").value, mgr=$("empManager").value.trim()||"Rahul Mehta",
+      loc=$("empLocation").value.trim()||"Gurugram";
+  if(!name){toast("Enter the employee's name.");$("empName").focus();return;}
+  var emp={id:"EMP-"+(empSeq++),name:name,dept:dept,role:role,manager:mgr,location:loc,
+    status:$("empOnboard").checked?"Joining":"Active"};
+  employees.unshift(emp);
+  DEPARTMENTS.forEach(function(d){if(d.name===dept)d.count++;});
+  var msg="✅ "+name+" added as "+emp.id+" ("+role+", "+dept+").";
+  if($("empOnboard").checked){
+    onboarding.unshift({name:name,dept:dept,
+      date:new Date(Date.now()+7*DAY).toISOString().slice(0,10),tasks:makeOnboardingTasks(0)});
+    msg+=" Onboarding automation triggered — 9 tasks created (see Onboarding).";
+  }
+  $("empMsg").innerHTML='<div class="notice good" style="margin-top:10px">'+esc(msg)+'</div>';
+  $("empName").value="";$("empRole").value="";
+  logAudit("Employee "+emp.id+" ("+name+", "+dept+") added"+($("empOnboard").checked?"; onboarding triggered":""));
+  notify(name+" added to the directory as "+emp.id+".");
+  toast(name+" added · "+emp.id);renderAll();
+});
+$("checkInBtn").addEventListener("click",function(){
+  attendance[0].in=timeNow();attendance[0].status="Present";
+  logAudit("Checked in at "+attendance[0].in+" (mock attendance)");
+  $("attendanceMsg").innerHTML='<div class="notice good" style="margin-top:10px">✅ Checked in at '+attendance[0].in+' (mock).</div>';
+  toast("Checked in "+attendance[0].in);renderAll();
+});
+$("checkOutBtn").addEventListener("click",function(){
+  attendance[0].out=timeNow();attendance[0].status="Checked out";
+  logAudit("Checked out at "+attendance[0].out+" (mock attendance)");
+  toast("Checked out "+attendance[0].out);renderAll();
+});
+$("attendanceFixBtn").addEventListener("click",function(){
+  var text="Attendance correction request: missing check-in for yesterday";
+  var t=createTicket(text,classify(text));
+  $("attendanceMsg").innerHTML='<div class="notice info" style="margin-top:10px">🎫 '+t.id+
+    ' created → HR (Attendance Correction), manager approval requested. Track it in Tickets.</div>';
+  toast("Correction ticket "+t.id+" created");renderAll();
+});
+$("submitGrievanceBtn").addEventListener("click",function(){
+  var text=$("grievanceText").value.trim();
+  if(!text){toast("Describe the concern first.");$("grievanceText").focus();return;}
+  var ref="GRV-2026-"+String(grievanceSeq++).padStart(3,"0");
+  grievances.unshift({ref:ref,cat:$("grievanceCat").value,text:text,by:me().name,
+    status:"Submitted",created:Date.now()});
+  $("grievanceText").value="";
+  $("grievanceMsg").innerHTML='<div class="notice good" style="margin-top:10px">🔒 Submitted confidentially. Your case reference is <b>'+
+    ref+'</b> — status: Submitted. Only authorized HR reviewers can see the details.</div>';
+  logAudit("Grievance "+ref+" submitted confidentially (details restricted)");
+  toast(ref+" submitted confidentially");renderAll();
+});
+$("assignTrainingBtn").addEventListener("click",function(){
+  var name=$("assignCourse").value, to=$("assignTo").value.trim()||me().name;
+  courses.unshift({name:name,assignee:to,progress:0,mandatory:false,due:"Due in 2 weeks"});
+  logAudit("Training assigned: "+name+" → "+to);
+  notify("Training assigned to "+to+": "+name);
+  toast("Assigned "+name+" to "+to);renderAll();
+});
+$("saveSelfBtn").addEventListener("click",function(){
+  var text=$("selfAssess").value.trim();
+  if(!text){toast("Write your self-assessment first.");return;}
+  $("selfMsg").innerHTML='<div class="notice good" style="margin-top:10px">✅ Self-assessment saved for this review cycle. Your manager sees it alongside goals — context matters.</div>';
+  logAudit("Self-assessment saved by "+me().name);renderAudit();
+  toast("Self-assessment saved");
+});
+$("saveReviewBtn").addEventListener("click",function(){
+  var text=$("reviewText").value.trim();
+  if(!text){toast("Write manager feedback first.");$("reviewText").focus();return;}
+  reviews.unshift({employee:$("reviewEmployee").value.trim()||"Giridhar Naik",
+    rating:$("reviewRating").value,by:me().name+" ("+me().title+")",text:text,time:Date.now()});
+  $("reviewText").value="";
+  logAudit("Performance review saved for "+reviews[0].employee+" ("+reviews[0].rating+") — private record");
+  toast("Review saved");renderAll();
+});
+$("postAnnBtn").addEventListener("click",function(){
+  var title=$("annTitle").value.trim(), body=$("annBody").value.trim();
+  if(!title||!body){toast("Add a title and details.");return;}
+  announcements.unshift({scope:$("annScope").value,title:title,body:body,
+    by:me().name+" ("+me().title+")",time:Date.now()});
+  $("annTitle").value="";$("annBody").value="";
+  logAudit("Announcement posted ("+announcements[0].scope+"): "+title);
+  notify("New announcement: "+title);
+  toast("Announcement posted");renderAll();
+});
+$("submitExitBtn").addEventListener("click",function(){
+  var name=$("exitName").value.trim()||me().name;
+  exits.unshift({name:name,date:$("exitDate").value||new Date(Date.now()+30*DAY).toISOString().slice(0,10),
+    tasks:makeExitTasks()});
+  $("exitName").value="";
+  logAudit("Resignation recorded for "+name+"; 7 exit tasks auto-generated");
+  notify("Offboarding started for "+name+" — handover, asset return, clearance and settlement tasks created.");
+  toast("Exit tasks generated for "+name);renderAll();
+});
+
+/* ============================== INIT ============================== */
+renderPolicies();
+renderAll();
+
+/* ================= FINAL BUILD: login, settings, leave/payroll ================= */
+var selectedLoginRole = "employee";
+var LOGIN_EMAILS = {employee:"giridhar@peopleflow.demo",hradmin:"kavita@peopleflow.demo",hr:"priya@peopleflow.demo",
+  manager:"rahul@peopleflow.demo",it:"amit@peopleflow.demo",adminstaff:"rohan@peopleflow.demo",
+  finance:"neha@peopleflow.demo",admin:"admin@peopleflow.demo"};
+document.querySelectorAll("[data-login-role]").forEach(function(b){
+  b.addEventListener("click",function(){
+    selectedLoginRole = b.dataset.loginRole;
+    document.querySelectorAll("[data-login-role]").forEach(function(x){x.classList.toggle("sel",x===b);});
+    $("loginEmail").value = LOGIN_EMAILS[selectedLoginRole];
+  });
+});
+$("loginBtn").addEventListener("click",function(){
+  $("roleSelect").value = selectedLoginRole;
+  $("roleSelect").dispatchEvent(new Event("change"));
+  $("loginOverlay").style.display = "none";
+  logAudit("Signed in (demo authentication) as "+me().name+" ("+me().title+")");
+  showView("home"); renderAll(); renderFinalViews();
+  toast("Welcome, "+me().name+" — signed in as "+me().title);
+});
+var logoutBtn = document.createElement("button");
+logoutBtn.className = "btn secondary"; logoutBtn.textContent = "Sign out";
+logoutBtn.addEventListener("click",function(){
+  logAudit("Signed out ("+me().title+")");
+  $("loginOverlay").style.display = "flex";
+});
+$("bellBtn").parentNode.appendChild(logoutBtn);
+function renderFinalViews(){
+  var u = me();
+  $("finalProfile").innerHTML =
+    "<div><b>Name</b>"+esc(u.name)+"</div><div><b>Employee ID</b>"+u.id+"</div>"+
+    "<div><b>Role</b>"+esc(u.title)+"</div><div><b>Department</b>"+esc(u.dept)+"</div>"+
+    "<div><b>Reporting manager</b>"+esc(u.manager)+"</div>"+
+    "<div><b>Employment status</b>Active (synthetic demo record)</div>";
+  $("finalLeaveBalance").textContent = leaveBalance;
+}
+document.querySelectorAll("[data-doc-req]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var text = b.dataset.docReq;
+    var t = createTicket(text, classify(text));
+    toast("Ticket "+t.id+" created → "+t.dept+" ("+t.category+")");
+    renderAll(); renderFinalViews();
+  });
+});
+$("savePrefsBtn").addEventListener("click",function(){
+  logAudit("Notification preferences updated by "+me().name);
+  toast("Notification preferences saved"); renderAudit();
+});
+$("darkBtn2").addEventListener("click",function(){ document.body.classList.toggle("dark"); });
+$("roleSelect").addEventListener("change",renderFinalViews);
+renderFinalViews();
+</script>
+</body>
+</html>

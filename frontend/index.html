@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>PeopleFlow — Unified Employee Operations</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' font-size='56' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>P</text></svg>">
+<link rel="stylesheet" href="/styles.css"></head>
+<body>
+
+<!-- ============ HOME PAGE ============ -->
+<div id="homeView" class="home-wrap">
+  <header class="home-nav">
+    <div class="logo"><div class="logo-mark">P</div>
+      <div><b>PeopleFlow</b><span>Unified Employee Operations</span></div></div>
+    <nav class="home-links">
+      <a href="#what">What is it</a><a href="#why">Why use it</a><a href="#features">Features</a>
+      <a href="#how">How it works</a><a href="#create">Create account</a><a href="#use">How to use</a>
+    </nav>
+    <div class="row">
+      <button class="btn secondary" id="homeSignInBtn">Sign in</button>
+      <button class="btn" id="homeCreateBtn">Create account</button>
+    </div>
+  </header>
+
+  <section class="home-hero">
+    <div>
+      <span class="hero-badge">AI-Powered Employee Operations Platform</span>
+      <h1>One request.<br>Correct department.<br><span class="grad-text">Automated workflow.</span><br>Complete resolution.</h1>
+      <p>Employees write any problem in normal language. PeopleFlow AI understands it, sends it to the
+      correct department, takes manager approval, and tracks it until the work is finished — no follow-up emails.</p>
+      <div class="row" style="gap:12px;flex-wrap:wrap">
+        <button class="btn big" id="heroCreateBtn">Create free account →</button>
+        <button class="btn big secondary" id="heroDemoBtn">Live demo sign in</button>
+      </div>
+      <div class="hero-stats dark">
+        <div><b>11</b><span>roles</span></div><div><b>14</b><span>modules</span></div>
+        <div><b>24×7</b><span>self-service</span></div><div><b>1</b><span>platform</span></div>
+      </div>
+    </div>
+    <div class="home-preview">
+      <div class="preview-head"><span></span><span></span><span></span><b>PeopleFlow Live Dashboard</b></div>
+      <div class="preview-body">
+        <div class="preview-card purple"><small>Smart AI Request</small><b>“I need a new laptop”</b><span>→ IT Hardware · Manager approval · Ticket PF-101</span></div>
+        <div class="preview-grid">
+          <div class="preview-card teal"><b>Tasks</b><span>Progress · Blockers · Approval</span></div>
+          <div class="preview-card orange"><b>ProblemRadar</b><span>Repeated issues found by AI</span></div>
+          <div class="preview-card blue"><b>Policy AI</b><span>Answers with sources</span></div>
+          <div class="preview-card pink"><b>Analytics</b><span>Live charts · CSV report</span></div>
+        </div>
+        <div class="preview-card green"><b>Approved by Manager</b><span>Employee notified instantly · Full audit trail</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section" id="what">
+    <h2>What is PeopleFlow?</h2>
+    <p class="home-lead">PeopleFlow is a unified employee operations and workflow automation platform.
+    It sits above existing company tools like Keka, Google Workspace, email and spreadsheets, and connects
+    employees, HR, IT, Admin and Finance in one place. It is not an HRMS replacement — it is the smart
+    layer that routes work, automates approvals and tracks every request to completion.</p>
+  </section>
+
+  <section class="home-section" id="why">
+    <h2>Why use PeopleFlow?</h2>
+    <div class="home-grid">
+      <div class="home-card"><b>Less repetitive work</b><p>Repeated employee questions are answered by Policy AI with approved sources.</p></div>
+      <div class="home-card"><b>Correct department, first time</b><p>AI classifies every request and routes it to HR, IT, Admin or Finance automatically.</p></div>
+      <div class="home-card"><b>Fast approvals</b><p>Managers approve in one click. Employees get instant notifications.</p></div>
+      <div class="home-card"><b>Full tracking</b><p>Every ticket, task and approval has status, owner, due date and history.</p></div>
+      <div class="home-card"><b>Easy onboarding</b><p>New joiner added once — laptop, email, ID card and training tasks are created automatically.</p></div>
+      <div class="home-card"><b>AI ProblemRadar</b><p>Finds repeated problems and blocked work early, so teams fix root causes once.</p></div>
+    </div>
+  </section>
+
+  <section class="home-section" id="features">
+    <h2>Features &amp; modules</h2>
+    <div class="home-grid">
+      <div class="home-card"><b>Smart AI Requests</b><p>Write normally. AI finds category, department, priority and approval.</p></div>
+      <div class="home-card"><b>Tickets &amp; SLA</b><p>Status, assignee, due date, escalation and duplicate detection.</p></div>
+      <div class="home-card"><b>Task Management</b><p>Assign tasks, update progress, report blockers, submit and approve.</p></div>
+      <div class="home-card"><b>Approvals</b><p>Manager approval workflow. AI never approves sensitive requests alone.</p></div>
+      <div class="home-card"><b>Onboarding</b><p>9 automatic tasks for every new joiner across departments.</p></div>
+      <div class="home-card"><b>Leave &amp; Payroll</b><p>Leave balance, apply leave, payslip access with role security.</p></div>
+      <div class="home-card"><b>Policy AI (RAG)</b><p>Answers only from approved policies, always with source.</p></div>
+      <div class="home-card"><b>DSAR &amp; Privacy</b><p>Data requests registered with identity check and human review.</p></div>
+      <div class="home-card"><b>Goals &amp; Performance</b><p>Employee goals, progress bars and manager feedback.</p></div>
+      <div class="home-card"><b>Analytics &amp; Reports</b><p>Live department workload, task metrics and CSV download.</p></div>
+      <div class="home-card"><b>Integrations &amp; Rules</b><p>Keka, Sheets, email and webhook adapters; live when keys are added.</p></div>
+      <div class="home-card"><b>Notifications &amp; Audit</b><p>Instant alerts and a complete record of every action.</p></div>
+    </div>
+  </section>
+
+  <section class="home-section" id="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><span>1</span><b>Create account / Sign in</b><p>Use your own account or a demo role account.</p></div>
+      <div><span>2</span><b>Write your request</b><p>Example: “My VPN is not working.”</p></div>
+      <div><span>3</span><b>AI routes it</b><p>Category, department and priority are detected automatically.</p></div>
+      <div><span>4</span><b>Manager approves</b><p>One-click approval for sensitive or costly requests.</p></div>
+      <div><span>5</span><b>Track to resolution</b><p>Status, notifications and history until the work is done.</p></div>
+    </div>
+  </section>
+
+  <section class="home-section" id="create">
+    <h2>How to create account</h2>
+    <div class="steps">
+      <div><span>1</span><b>Click “Create account”</b><p>Button is at the top of this page and on the sign-in screen.</p></div>
+      <div><span>2</span><b>Enter your details</b><p>Full name, email, department and a password (minimum 6 characters).</p></div>
+      <div><span>3</span><b>Click “Create account &amp; sign in”</b><p>Your Employee account is created with an employee code and leave balance.</p></div>
+      <div><span>4</span><b>Start using PeopleFlow</b><p>You enter the dashboard immediately. HR can change your role later.</p></div>
+    </div>
+    <button class="btn big" id="createSectionBtn">Create my account →</button>
+  </section>
+
+  <section class="home-section" id="use">
+    <h2>How to use PeopleFlow</h2>
+    <div class="home-grid">
+      <div class="home-card"><b>Employee</b><p>Smart Request, update task progress, report blockers, apply leave, ask policy questions.</p></div>
+      <div class="home-card"><b>‍HR</b><p>Create employees, onboarding, approvals, ProblemRadar, analytics and reports.</p></div>
+      <div class="home-card"><b>‍Manager / Team Leader</b><p>Assign tasks, approve requests and completed work, give feedback.</p></div>
+      <div class="home-card"><b>IT · Finance · Admin</b><p>Work on routed tickets, payroll and facilities with role-based access.</p></div>
+    </div>
+    <div class="demo-box">
+      <b>1-minute live demo:</b> Sign in as Employee → Smart Request “I need a new laptop” →
+      Tasks (progress + blocker) → ProblemRadar → Sign in as Manager → Approvals → Approve.
+      <br><span>Demo accounts: 11 roles on the sign-in screen · Password for all: <b>demo123</b></span>
+    </div>
+  </section>
+
+  <footer class="home-footer">
+    <b>PeopleFlow</b> — One request, correct department, automated workflow, complete resolution.<br>
+    <span>Complete working prototype on synthetic demo data. For live company use, real employee data and
+    integrations (Keka, email, LLM) are connected with company credentials in the next phase.</span>
+  </footer>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginView" class="login-wrap" style="display:none">
+  <section class="login-hero">
+    <div class="logo light"><div class="logo-mark">P</div>
+      <div><b>PeopleFlow</b><span>Unified Employee Operations</span></div></div>
+    <h1>One request.<br>Correct department.<br><span class="grad-text">Automated workflow.</span><br>Complete resolution.</h1>
+    <p class="hero-sub">The AI-powered operations layer that connects HR, IT, Admin and Finance —
+      so employees get answers in seconds, not follow-up emails.</p>
+    <ul class="hero-points">
+      <li><span></span> AI classifies &amp; routes every request automatically</li>
+      <li><span></span> Policy answers grounded in approved documents, with sources</li>
+      <li><span></span> Approvals, onboarding &amp; DSAR workflows with full audit trail</li>
+      <li><span></span> Orchestrates Keka, Google Workspace &amp; your existing tools</li>
+    </ul>
+    <div class="hero-stats">
+      <div><b>8</b><span>roles, RBAC-secured</span></div>
+      <div><b>12</b><span>modules, one platform</span></div>
+      <div><b>24×7</b><span>employee self-service</span></div>
+    </div>
+  </section>
+  <section class="login-panel">
+    <div class="login-card">
+      <h2>Welcome back</h2>
+      <p class="muted small">Choose a demo account to explore. Password for all accounts: <b>demo123</b></p>
+      <div class="accounts" id="accounts"></div>
+      <label class="field"><span>Work email</span><input id="email" value="giridhar@peopleflow.demo" autocomplete="username"></label>
+      <label class="field"><span>Password</span><input id="password" type="password" value="demo123" autocomplete="current-password"></label>
+      <button class="btn big" id="loginBtn">Sign in to PeopleFlow →</button>
+      <p class="tiny muted" id="loginMsg"></p>
+      <div class="auth-switch">New to PeopleFlow?
+        <button class="link-btn" id="showRegisterBtn" type="button">Create account</button></div>
+      <div id="registerBox" hidden>
+        <h3 style="margin:16px 0 4px">Create your account</h3>
+        <p class="muted small">New accounts are created as <b>Employee</b>. HR can change your role later.</p>
+        <label class="field"><span>Full name</span><input id="regName" placeholder="Your full name" autocomplete="name"></label>
+        <label class="field"><span>Email</span><input id="regEmail" placeholder="you@company.com" autocomplete="email"></label>
+        <label class="field"><span>Department</span>
+          <select id="regDept"><option>Engineering</option><option>Human Resources</option><option>IT</option>
+          <option>Finance</option><option>Admin</option><option>Operations</option><option>Sales</option></select></label>
+        <label class="field"><span>Create password (min 6 characters)</span>
+          <input id="regPassword" type="password" placeholder="Create password" autocomplete="new-password"></label>
+        <button class="btn big" id="registerBtn" type="button">Create account &amp; sign in →</button>
+        <p class="tiny muted" id="registerMsg"></p>
+        <div class="auth-switch">Already have an account?
+          <button class="link-btn" id="showLoginBtn" type="button">Sign in</button></div>
+      </div>
+      <div class="auth-switch"><button class="link-btn" id="backHomeBtn" type="button">← Back to home page</button></div>
+      <p class="tiny muted center">Synthetic demo data · JWT-secured API · Full audit logging</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="appView" class="layout" hidden>
+  <aside class="sidebar">
+    <div class="logo light"><div class="logo-mark">P</div>
+      <div><b>PeopleFlow</b><span>Employee Operations</span></div></div>
+    <nav id="nav"></nav>
+    <div class="side-user">
+      <div class="avatar" id="sideAvatar">GN</div>
+      <div class="side-user-meta"><b id="sideName"></b><span id="sideRole"></span></div>
+      <span class="online-dot" title="Online"></span>
+    </div>
+  </aside>
+  <div class="shell">
+    <header class="topbar">
+      <div class="searchbox"><span>⌕</span>
+        <input id="globalSearch" placeholder="Search tickets, people, policies…  (Enter)">
+      </div>
+      <div class="row">
+        <span class="env-badge"><i></i> Live API · DB connected</span>
+        <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode"></button>
+        <button class="icon-btn" id="bellBtn" title="Notifications" aria-label="Notifications"><span class="bell-badge" id="bellCount"></span></button>
+        <div class="top-user"><div class="avatar sm" id="topAvatar">GN</div>
+          <div><b id="userName"></b><div class="tiny muted" id="userMeta"></div></div></div>
+        <button class="btn secondary small" id="logoutBtn">Sign out</button>
+      </div>
+    </header>
+    <main class="main">
+      <div class="card notif-card" id="notifPanel" hidden>
+        <div class="row between"><h2>Notifications</h2>
+          <button class="btn secondary small" id="readAllBtn">Mark all read</button></div>
+        <div id="notifList"></div>
+      </div>
+      <div id="content"></div>
+      <footer class="app-footer">PeopleFlow · Unified Employee Operations &amp; Workflow Automation ·
+        AI recommends, business rules decide, humans approve sensitive actions.</footer>
+    </main>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>

@@ -1,0 +1,15 @@
+# Local development database only. Backend/frontend services are added
+# in Phase 1 once their Dockerfiles exist; nothing here pretends otherwise.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: peopleflow
+      POSTGRES_USER: peopleflow
+      POSTGRES_PASSWORD: change-me
+    ports:
+      - "5432:5432"
+    volumes:
+      - peopleflow-db:/var/lib/postgresql/data
+volumes:
+  peopleflow-db:
